@@ -16,6 +16,9 @@
       nav_sectors: "行業實踐",
       nav_insights: "研究洞察",
       nav_about: "關於泓昇",
+      brand_primary: "泓昇運營",
+      brand_secondary: "AQUARISE OPS",
+      ft_brand: "泓昇運營 · AquaRise Ops",
       nav_contact: "開啟對話",
       ft_headline: '把好門店，<br>交給懂增長的團隊<span class="dot">.</span>',
       ft_cta: "預約項目商洽 →",
@@ -30,13 +33,16 @@
       ft_hk_d: "品牌顧問與門店現場實勘中心",
       ft_sz_t: "深圳 · 羅湖大劇院",
       ft_sz_d: "內容創意交付與 AI 研發中台",
-      ft_copy: "© 2026 泓昇增長運營有限公司（擬註冊抬頭）· HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 泓昇運營有限公司 AquaRise Ops Limited（擬註冊抬頭）· HONG KONG × SHENZHEN"
     },
     "zh-CN": {
       nav_services: "核心服务",
       nav_sectors: "行业实践",
       nav_insights: "研究洞察",
       nav_about: "关于泓昇",
+      brand_primary: "泓昇运营",
+      brand_secondary: "AQUARISE OPS",
+      ft_brand: "泓昇运营 · AquaRise Ops",
       nav_contact: "开启对话",
       ft_headline: '把好门店，<br>交给懂增长的团队<span class="dot">.</span>',
       ft_cta: "预约项目商洽 →",
@@ -51,13 +57,16 @@
       ft_hk_d: "品牌顾问与门店现场实勘中心",
       ft_sz_t: "深圳 · 罗湖大剧院",
       ft_sz_d: "内容创意交付与 AI 研发中台",
-      ft_copy: "© 2026 泓昇增长运营有限公司（拟注册抬头）· HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 泓昇运营有限公司 AquaRise Ops Limited（拟注册抬头）· HONG KONG × SHENZHEN"
     },
     "en": {
       nav_services: "Services",
       nav_sectors: "Sectors",
       nav_insights: "Insights",
       nav_about: "About",
+      brand_primary: "AquaRise Ops",
+      brand_secondary: "泓昇運營",
+      ft_brand: "AquaRise Ops · 泓昇運營",
       nav_contact: "Contact",
       ft_headline: 'BUILD LASTING<br>LOCAL GROWTH<span class="dot">.</span>',
       ft_cta: "Start a Conversation →",
@@ -72,7 +81,7 @@
       ft_hk_d: "Client Advisory & On-Site Production",
       ft_sz_t: "Shenzhen · Luohu",
       ft_sz_d: "Native Content Ops & Internal AI Lab",
-      ft_copy: "© 2026 HONGSHENG GROWTH OPERATIONS LIMITED · HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 AQUARISE OPS LIMITED · HONG KONG × SHENZHEN"
     }
   };
 
@@ -103,11 +112,11 @@
       header.innerHTML = `
         <header class="nav">
           <div class="wrap nav-inner">
-            <a href="${withLang("index.html")}" class="brand" aria-label="泓昇 HONGSHENG">
-              <img src="assets/brand/hongsheng-mark-light.svg" alt="泓昇 HONGSHENG">
+            <a href="${withLang("index.html")}" class="brand" aria-label="泓昇運營 AquaRise Ops">
+              <img src="assets/brand/hongsheng-mark-light.svg" alt="泓昇運營 AquaRise Ops">
               <span class="brand-text">
-                <span class="brand-cn">泓昇</span>
-                <span class="brand-en">HONGSHENG</span>
+                <span class="brand-cn">${t.brand_primary}</span>
+                <span class="brand-en">${t.brand_secondary}</span>
               </span>
             </a>
 
@@ -130,7 +139,7 @@
           </div>
         </header>
         <div class="mobile-nav" id="mobileNav">
-          <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">泓昇 HONGSHENG</a>
+          <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.ft_brand}</a>
           <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
           <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
           <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
@@ -186,13 +195,13 @@
                 <div class="ft-col-lbl">${t.ft_col_off}</div>
                 <div class="ft-office"><b>${t.ft_hk_t}</b>${t.ft_hk_d}</div>
                 <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
-                <div class="ft-office mono" style="color:#FFFFFF;">partners@hongsheng.hk</div>
+                <div class="ft-office mono" style="color:#FFFFFF;">partners@aquariseops.com</div>
               </div>
             </div>
             <div class="ft-bottom">
               <a href="${withLang("index.html")}" class="ft-brand">
                 <img src="assets/brand/hongsheng-mark-dark.svg" alt="泓昇">
-                <span>泓昇 HONGSHENG</span>
+                <span>${t.ft_brand}</span>
               </a>
               <span>${t.ft_copy}</span>
             </div>
