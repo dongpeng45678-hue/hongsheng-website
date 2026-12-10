@@ -40,8 +40,8 @@
             <span class="stage-tag">40,000+ HK VENUE BENCHMARKS</span>
           </div>
           <div class="stage-center">
-            <div class="stage-kicker" data-i18n="st_k">THE 72-HOUR PRE-TRIP DECISION ENGINE</div>
-            <div class="stage-big" data-i18n="st_b">行前搜尋 · 精準種草 · 臨門信任 · 真實到店</div>
+            <div class="stage-kicker" id="stageKicker" data-i18n="st_k">THE 72-HOUR PRE-TRIP DECISION ENGINE</div>
+            <div class="stage-big" id="stageBig" data-i18n="st_b">行前搜尋 · 精準種草 · 臨門信任 · 真實到店</div>
           </div>
           <div class="stage-bottom">
             <div class="stage-chips">
@@ -50,7 +50,10 @@
               <span class="stage-chip">DIANPING</span>
               <span class="stage-chip">META &amp; GEO</span>
             </div>
-            <button type="button" class="stage-mode" id="stageModeBtn">MODE: 72H FLOW ↗</button>
+            <div class="stage-switch" role="tablist" aria-label="視圖模式切換">
+              <button type="button" class="stage-mode active" data-stage-mode="flow" data-i18n="mode_flow">01 轉化漏斗</button>
+              <button type="button" class="stage-mode" data-stage-mode="grid" data-i18n="mode_grid">02 商圈數據網</button>
+            </div>
           </div>
         </div>
       </div>
@@ -228,6 +231,10 @@
         hero_btn: "探索增長體系 →",
         st_k: "THE 72-HOUR PRE-TRIP DECISION ENGINE",
         st_b: "行前搜尋 · 精準種草 · 臨門信任 · 真實到店",
+        st_k_grid: "40,000+ HK VENUE BENCHMARK MATRIX",
+        st_b_grid: "尖沙咀 · 中環 · 銅鑼灣 · 全港商圈實時對標",
+        mode_flow: "01 轉化漏斗",
+        mode_grid: "02 商圈數據網",
         w_h2: "跨業態實戰方法",
         w_more: "查看全部行業拆解 ↗",
         c1_t: "餐飲 · 燒肉 · 火鍋 · 日料",
@@ -265,6 +272,10 @@
         hero_btn: "探索增长体系 →",
         st_k: "THE 72-HOUR PRE-TRIP DECISION ENGINE",
         st_b: "行前搜索 · 精准种草 · 临门信任 · 真实到店",
+        st_k_grid: "40,000+ HK VENUE BENCHMARK MATRIX",
+        st_b_grid: "尖沙咀 · 中环 · 铜锣湾 · 全港商圈实时对标",
+        mode_flow: "01 转化漏斗",
+        mode_grid: "02 商圈数据网",
         w_h2: "跨业态实战方法",
         w_more: "查看全部行业拆解 ↗",
         c1_t: "餐饮 · 烧肉 · 火锅 · 日料",
@@ -302,6 +313,10 @@
         hero_btn: "Explore Capabilities →",
         st_k: "THE 72-HOUR PRE-TRIP DECISION ENGINE",
         st_b: "SEARCH · SEEDING · TRUST · MEASURABLE FOOTFALL",
+        st_k_grid: "40,000+ HK VENUE BENCHMARK MATRIX",
+        st_b_grid: "TST · CENTRAL · CAUSEWAY BAY · LIVE BENCHMARKS",
+        mode_flow: "01 72H FUNNEL",
+        mode_grid: "02 DISTRICT DATA",
         w_h2: "Selected Sectors",
         w_more: "Explore All Sectors ↗",
         c1_t: "Dining · Yakiniku · Hotpot · Omakase",

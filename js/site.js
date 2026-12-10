@@ -143,7 +143,11 @@
       const mt = document.getElementById("menuToggle");
       const mn = document.getElementById("mobileNav");
       if (mt && mn) {
-        mt.addEventListener("click", () => mn.classList.toggle("open"));
+        mt.addEventListener("click", () => {
+          const isOpen = mn.classList.toggle("open");
+          mt.textContent = isOpen ? "×" : "☰";
+          mt.setAttribute("aria-expanded", String(isOpen));
+        });
       }
     }
 
@@ -233,18 +237,37 @@
     const canvas = document.getElementById("kineticCanvas");
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
-    const modeBtn = document.getElementById("stageModeBtn");
-    let mode = "flow";
+    const modeBtns = document.querySelectorAll("[data-stage-mode]");
+    const kickerEl = document.getElementById("stageKicker");
+    const bigEl = document.getElementById("stageBig");
+    let mode = new URLSearchParams(window.location.search).get("stage") === "grid" ? "grid" : "flow";
     let mx = 0.5, my = 0.5;
     let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     let tick = 80;
 
-    if (modeBtn) {
-      modeBtn.addEventListener("click", () => {
-        mode = mode === "flow" ? "grid" : "flow";
-        modeBtn.textContent = mode === "flow" ? "MODE: 72H FLOW ↗" : "MODE: DATA GRID ↗";
+    function syncStageCopy() {
+      const dict = (window.PAGE_I18N && window.PAGE_I18N[currentLang]) || {};
+      if (kickerEl) kickerEl.textContent = mode === "flow" ? (dict.st_k || "") : (dict.st_k_grid || "");
+      if (bigEl) bigEl.textContent = mode === "flow" ? (dict.st_b || "") : (dict.st_b_grid || "");
+      modeBtns.forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-stage-mode") === mode);
       });
     }
+
+    modeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        mode = btn.getAttribute("data-stage-mode") || "flow";
+        syncStageCopy();
+      });
+    });
+
+    // Re-sync stage copy whenever user switches language
+    const prevLangHook = window.onLangChange;
+    window.onLangChange = function (lang, wl) {
+      if (typeof prevLangHook === "function") prevLangHook(lang, wl);
+      syncStageCopy();
+    };
+    syncStageCopy();
 
     function resize() {
       const r = canvas.parentElement.getBoundingClientRect();
@@ -269,26 +292,33 @@
       red: i % 3 === 0
     }));
 
+    const hubs = [
+      { x: 0.22, y: 0.34, label: "TSIM SHA TSUI · 尖沙咀" },
+      { x: 0.42, y: 0.66, label: "CENTRAL · 中環" },
+      { x: 0.66, y: 0.32, label: "CAUSEWAY BAY · 銅鑼灣" },
+      { x: 0.80, y: 0.64, label: "MONG KOK · 旺角" }
+    ];
+
     function draw() {
       tick += 0.014;
       ctx.fillStyle = "#0B0C0F";
       ctx.fillRect(0, 0, w, h);
 
-      const cols = [0.12, 0.37, 0.63, 0.88];
-      const lbls = ["01 SEARCH", "02 SEEDING", "03 TRUST", "04 FOOTFALL"];
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
-      ctx.lineWidth = 1;
-      for (let i = 0; i < cols.length; i++) {
-        const sx = w * cols[i];
-        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, h); ctx.stroke();
-        if (w > 560) {
-          ctx.fillStyle = i === 3 ? "rgba(220,75,58,0.75)" : "rgba(255,255,255,0.28)";
-          ctx.font = "600 10px 'SF Mono', Menlo, monospace";
-          ctx.fillText(lbls[i], sx + 8, 66);
-        }
-      }
-
       if (mode === "flow") {
+        const cols = [0.12, 0.37, 0.63, 0.88];
+        const lbls = ["01 SEARCH", "02 SEEDING", "03 TRUST", "04 FOOTFALL"];
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < cols.length; i++) {
+          const sx = w * cols[i];
+          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, h); ctx.stroke();
+          if (w > 560) {
+            ctx.fillStyle = i === 3 ? "rgba(220,75,58,0.75)" : "rgba(255,255,255,0.28)";
+            ctx.font = "600 10px 'SF Mono', Menlo, monospace";
+            ctx.fillText(lbls[i], sx + 8, 66);
+          }
+        }
+
         const cy = h * 0.52 + (my - 0.5) * 14;
         for (let l = -3; l <= 3; l++) {
           ctx.beginPath();
@@ -318,17 +348,51 @@
         ctx.fillStyle = "#DC4B3A";
         ctx.beginPath(); ctx.arc(fx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
       } else {
-        const gx = 16, gy = 7;
-        for (let r = 0; r < gy; r++) {
-          for (let c = 0; c < gx; c++) {
-            const x = (w / (gx + 1)) * (c + 1);
-            const y = (h / (gy + 1)) * (r + 1);
-            const active = Math.hypot(x - mx * w, y - my * h) < 130 || ((r * 5 + c) % 11 === 0);
-            ctx.fillStyle = active ? "#DC4B3A" : "rgba(255,255,255,0.22)";
-            const sz = active ? 5 : 2.4;
+        // Live Hong Kong District Data Matrix with pulsing core commercial hubs
+        const gx = 18, gy = 8;
+        ctx.strokeStyle = "rgba(255,255,255,0.045)";
+        ctx.lineWidth = 1;
+        for (let c = 1; c <= gx; c++) {
+          const x = (w / (gx + 1)) * c;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let r = 1; r <= gy; r++) {
+          const y = (h / (gy + 1)) * r;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+        for (let r = 1; r <= gy; r++) {
+          for (let c = 1; c <= gx; c++) {
+            const x = (w / (gx + 1)) * c;
+            const y = (h / (gy + 1)) * r;
+            const active = Math.hypot(x - mx * w, y - my * h) < 120 || ((r * 7 + c * 3) % 13 === 0);
+            ctx.fillStyle = active ? "rgba(220,75,58,0.8)" : "rgba(255,255,255,0.18)";
+            const sz = active ? 4.5 : 2;
             ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
           }
         }
+        // Connect the 4 core Hong Kong district hubs
+        ctx.strokeStyle = "rgba(220,75,58,0.36)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        hubs.forEach((hb, idx) => {
+          const hx = hb.x * w, hy = hb.y * h;
+          if (idx === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        });
+        ctx.stroke();
+
+        hubs.forEach((hb, idx) => {
+          const hx = hb.x * w, hy = hb.y * h;
+          const pulse = 14 + Math.sin(tick * 2 + idx * 1.4) * 5;
+          ctx.strokeStyle = "rgba(220,75,58,0.55)";
+          ctx.beginPath(); ctx.arc(hx, hy, pulse, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = "#DC4B3A";
+          ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, Math.PI * 2); ctx.fill();
+          if (w > 460) {
+            ctx.fillStyle = "rgba(255,255,255,0.72)";
+            ctx.font = "600 10px 'SF Mono', Menlo, 'PingFang HK', sans-serif";
+            ctx.fillText(hb.label, hx + 12, hy + 4);
+          }
+        });
       }
       requestAnimationFrame(draw);
     }
