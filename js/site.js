@@ -195,7 +195,7 @@
                 <div class="ft-col-lbl">${t.ft_col_off}</div>
                 <div class="ft-office"><b>${t.ft_hk_t}</b>${t.ft_hk_d}</div>
                 <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
-                <div class="ft-office mono" style="color:#FFFFFF;">partners@aquariseops.com</div>
+                <div class="ft-office mono" style="color:#FFFFFF;">partners@aquariseops.ai</div>
               </div>
             </div>
             <div class="ft-bottom">
