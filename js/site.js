@@ -104,9 +104,11 @@
         <header class="nav">
           <div class="wrap nav-inner">
             <a href="${withLang("index.html")}" class="brand" aria-label="泓昇 HONGSHENG">
-              <img src="assets/brand/hongsheng-mark-light.svg" alt="泓昇">
-              <span class="brand-cn">泓昇</span>
-              <span class="brand-en">HONGSHENG</span>
+              <img src="assets/brand/hongsheng-mark-light.svg" alt="泓昇 HONGSHENG">
+              <span class="brand-text">
+                <span class="brand-cn">泓昇</span>
+                <span class="brand-en">HONGSHENG</span>
+              </span>
             </a>
 
             <nav class="nav-mid" aria-label="主導航">

@@ -61,7 +61,8 @@ img, svg { display: block; }
 }
 
 .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand img { width: 28px; height: 28px; }
+.brand img { width: 28px; height: 28px; flex-shrink: 0; }
+.brand-text { display: inline-flex; align-items: center; gap: 11px; }
 .brand-cn { font-size: 18px; font-weight: 700; letter-spacing: 0.14em; line-height: 1; }
 .brand-en {
   font-family: var(--font-display);
@@ -926,8 +927,20 @@ img, svg { display: block; }
 }
 
 @media (max-width: 720px) {
-  .nav-mid, .nav-contact, .brand-en { display: none; }
+  .nav-mid, .nav-contact { display: none; }
   .menu-toggle { display: inline-flex; }
+  .brand { gap: 9px; }
+  .brand img { width: 26px; height: 26px; }
+  .brand-text { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .brand-cn { font-size: 15.5px; letter-spacing: 0.14em; }
+  .brand-en {
+    display: block;
+    border-left: none;
+    padding-left: 0;
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    color: var(--ink-2);
+  }
   .home-hero, .page-hero { padding-top: 104px; }
   .hero-h1 { font-size: 38px; line-height: 1.1; }
   .hero-stage { height: 320px; }
