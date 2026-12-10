@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研究洞察 Insights — 泓昇 HONGSHENG</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="insights">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="kicker"><i></i><span>INSIGHTS &amp; THINKING</span></div>
+        <h1 data-i18n="h1">來自深港實體增長一線的觀察與研究</h1>
+        <p data-i18n="lead">我們把在 40,000+ 香港實體門店數據分析與跨平台實戰中驗證過的規律整理成文，幫助品牌決策者看清增長本質。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap article-layout">
+        <aside class="article-list" id="articleList"></aside>
+        <article class="article-body" id="articleBody"></article>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script>
+    window.PAGE_I18N = {
+      "zh-HK": {
+        h1: "來自深港實體增長一線的觀察與研究",
+        lead: "我們把在 40,000+ 香港實體門店數據分析與跨平台實戰中驗證過的規律整理成文，幫助品牌決策者看清增長本質。"
+      },
+      "zh-CN": {
+        h1: "来自深港实体增长一线的观察与研究",
+        lead: "我们把在 40,000+ 香港实体门店数据分析与跨平台实战中验证过的规律整理成文，帮助品牌决策者看清增长本质。"
+      },
+      "en": {
+        h1: "Perspectives From the Frontline of Cross-Border Growth",
+        lead: "Field-tested research from 40,000+ Hong Kong venue benchmarks and cross-platform execution—written for operators and brand leaders."
+      }
+    };
+
+    const ARTICLES = {
+      "72h": {
+        cat: "RESEARCH 01 · 2026",
+        "zh-HK": {
+          navTitle: "出發前 72 小時：香港實體門店的真實獲客窗口",
+          title: "出發前 72 小時：香港實體門店的真實獲客窗口",
+          lead: "過去香港實體生意靠的是旺街鋪位與自然人流；今天，超過九成內地與大灣區消費者的到店決策，在過關前 72 小時就已在手機收藏夾裡完成。",
+          sections: [
+            {
+              h: "01. 為什麼「好地段＋好出品」不再自動帶來新客？",
+              p: "跨境遊客的時間極度壓縮——一次週末赴港通常只有 3–4 頓正餐、1–2 次購物與體驗空檔。他們極度害怕踩雷，因此習慣在出發前 72 小時就透過小紅書完成選店、比價與路線規劃。沒有進入行前收藏夾的門店，即使位於尖沙咀或銅鑼灣核心地段，遊客路過時也很少臨時進店。"
+            },
+            {
+              h: "02. 香港四大核心商圈，行前搜尋意圖完全不同",
+              p: "根據我們對香港實體門店搜尋結構的長期觀察：中環與尖沙咀的搜尋高度集中於「氛圍、不踩雷、提前預約、招牌菜」；銅鑼灣與旺角則高度偏向「順路購物清單、地鐵出口步行幾分鐘、正貨明碼實價」。用同一套打卡話術套用所有商圈，是轉換率低迷的主因。"
+            },
+            {
+              h: "03. 門店該如何搶佔 72 小時決策窗？",
+              p: "第一步不是盲目找達人發帖，而是先用同商圈競品數據找出「客人真正在搜但供給稀缺」的長尾詞，將門店 1–2 個不可替代的招牌記憶點做深，並同步把大眾點評門面與預約承接鋪平，讓收藏自然轉化為到店。"
+            }
+          ],
+          quote: "「未進入出發前 72 小時的收藏夾，在門店現場做再多促銷也只是存量內耗。」"
+        },
+        "zh-CN": {
+          navTitle: "出发前 72 小时：香港实体门店的真实获客窗口",
+          title: "出发前 72 小时：香港实体门店的真实获客窗口",
+          lead: "过去香港实体生意靠的是旺街铺位与自然人流；今天，超过九成内地与大湾区消费者的到店决策，在过关前 72 小时就已在手机收藏夹里完成。",
+          sections: [
+            {
+              h: "01. 为什么「好地段＋好出品」不再自动带来新客？",
+              p: "跨境游客的时间极度压缩——一次周末赴港通常只有 3–4 顿正餐、1–2 次购物与体验空档。他们极度害怕踩雷，因此习惯在出发前 72 小时就通过小红书完成选店、比价与路线规划。没有进入行前收藏夹的门店，即使位于尖沙咀或铜锣湾核心地段，游客路过时也很少临时进店。"
+            },
+            {
+              h: "02. 香港四大核心商圈，行前搜索意图完全不同",
+              p: "根据我们对香港实体门店搜索结构的长期观察：中环与尖沙咀的搜索高度集中于「氛围、不踩雷、提前预约、招牌菜」；铜锣湾与旺角则高度偏向「顺路购物清单、地铁出口步行几分钟、正货明码实价」。用同一套打卡话术套用所有商圈，是转化率低迷的主因。"
+            },
+            {
+              h: "03. 门店该如何抢占 72 小时决策窗？",
+              p: "第一步不是盲目找达人发帖，而是先用同商圈竞品数据找出「客人真正在搜但供给稀缺」的长尾词，将门店 1–2 个不可替代的招牌记忆点做深，并同步把大众点评门面与预约承接铺平，让收藏自然转化为到店。"
+            }
+          ],
+          quote: "「未进入出发前 72 小时的收藏夹，在门店现场做再多促销也只是存量内耗。」"
+        },
+        "en": {
+          navTitle: "The 72-Hour Window: Where HK Store Visits Are Won",
+          title: "The 72-Hour Window: Where Hong Kong Store Visits Are Actually Won",
+          lead: "Foot traffic used to belong solely to prime street corners. Today, over 90% of cross-border dining, retail, and wellness choices are locked into wishlists 72 hours before crossing the border.",
+          sections: [
+            {
+              h: "01. Why Great Location & Product Alone No Longer Guarantee Walk-Ins",
+              p: "Weekend travelers operate on compressed schedules with only 3–4 meals and 1–2 shopping blocks. Risk-averse visitors plan every stop on Xiaohongshu ahead of time—rarely wandering into unfamiliar stores unplanned."
+            },
+            {
+              h: "02. Every Hong Kong District Carries Distinct Search Intent",
+              p: "Central and Tsim Sha Tsui queries revolve around atmosphere, reservations, and signature dishes, while Causeway Bay and Mong Kok lean heavily toward shopping checklists, MTR exit distance, and transparent pricing."
+            },
+            {
+              h: "03. How to Capture the Window Without Burning Budget",
+              p: "Start by auditing district search gaps before hiring creators. Anchor 1–2 unmistakable signature hooks and ensure your Dianping storefront seals final trust right before arrival."
+            }
+          ],
+          quote: "“If you miss the traveler's pre-trip shortlist 72 hours out, sidewalk signage cannot rescue conversion.”"
+        }
+      },
+
+      "unification": {
+        cat: "STRATEGY 02 · 2026",
+        "zh-HK": {
+          navTitle: "渠道割裂的代價：小紅書種草為何必須與點評同頻",
+          title: "渠道割裂的代價：為什麼小紅書種草必須與大眾點評同頻",
+          lead: "大多數實體品牌並非沒有預算，而是把小紅書、抖音與大眾點評拆成互不溝通的三件事，在最後一公里把辛苦引來的客人拱手讓給競品。",
+          sections: [
+            {
+              h: "01. 最昂貴的浪費發生在「種草」到「查店」之間",
+              p: "客人滑到一條極具吸引力的小紅書筆記後，下一步動作幾乎必然是打開大眾點評或地圖查看評分、人均、菜單與近期實拍。如果點評首頁仍停留在半年前的舊圖、缺乏對應體驗套餐，或者近期差評無人得體回應，原本已經燃起的到店意願會在 10 秒內歸零。"
+            },
+            {
+              h: "02. 把三平台當成一條完整轉化漏斗，而非三個外包任務",
+              p: "一體化運營的本質在於口徑統一與節奏咬合：小紅書負責釋放高質感招牌賣點與搜尋卡位；抖音透過短視頻與本地推放大視覺觸達；大眾點評則承接同款招牌套餐與合規口碑沉澱，三端形成閉環複利。"
+            },
+            {
+              h: "03. 衡量標準必須從「曝光點讚」轉向「到店歸因」",
+              p: "單看一篇筆記的點讚數毫無商業意義。只有每週把搜尋詞佔位、私信預約數、團購核銷與商圈榜單變化放在同一張報表裡覆盤，每一分推廣預算才能算清回報。"
+            }
+          ],
+          quote: "「渠道各自為戰的結果，往往是你出錢幫同商圈點評做得更好的對手教育了市場。」"
+        },
+        "zh-CN": {
+          navTitle: "渠道割裂的代价：小红书种草为何必须与点评同频",
+          title: "渠道割裂的代价：为什么小红书种草必须与大众点评同频",
+          lead: "大多数实体品牌并非没有预算，而是把小红书、抖音与大众点评拆成互不沟通的三件事，在最后一公里把辛苦引来的客人拱手让给竞品。",
+          sections: [
+            {
+              h: "01. 最昂贵的浪费发生在「种草」到「查店」之间",
+              p: "客人滑到一条极具吸引力的小红书笔记后，下一步动作几乎必然是打开大众点评或地图查看评分、人均、菜单与近期实拍。如果点评首页仍停留在半年前的旧图、缺乏对应体验套餐，或者近期差评无人得体回应，原本已经燃起的到店意愿会在 10 秒内归零。"
+            },
+            {
+              h: "02. 把三平台当成一条完整转化漏斗，而非三个外包任务",
+              p: "一体化运营的本质在于口径统一与节奏咬合：小红书负责释放高质感招牌卖点与搜索卡位；抖音通过短视频与本地推放大视觉触达；大众点评则承接同款招牌套餐与合规口碑沉淀，三端形成闭环复利。"
+            },
+            {
+              h: "03. 衡量标准必须从「曝光点赞」转向「到店归因」",
+              p: "单看一篇笔记的点赞数毫无商业意义。只有每周把搜索词占位、私信预约数、团购核销与商圈榜单变化放在同一张报表里复盘，每一分推广预算才能算清回报。"
+            }
+          ],
+          quote: "「渠道各自为战的结果，往往是你出钱帮同商圈点评做得更好的对手教育了市场。」"
+        },
+        "en": {
+          navTitle: "The Cost of Silos: Unifying Xiaohongshu & Dianping",
+          title: "The Cost of Silos: Why Xiaohongshu & Dianping Must Move Together",
+          lead: "Most venues don't suffer from under-spending—they suffer from disconnected channel execution that sends high-intent guests straight to neighboring competitors.",
+          sections: [
+            {
+              h: "01. The Most Expensive Leak Happens Right Before Walk-In",
+              p: "After discovering a store on Xiaohongshu, guests immediately cross-check Dianping for ratings, recent photos, and pricing. Outdated covers or unanswered negative reviews erase conversion intent within seconds."
+            },
+            {
+              h: "02. Operate One Connected Funnel Instead of Separate Tasks",
+              p: "Unified operations lock the exact same signature offering across Xiaohongshu search, Douyin visual reels, and Dianping conversion sets—so momentum compounds across channels."
+            },
+            {
+              h: "03. Replace Vanity Likes With Weekly Footfall Attribution",
+              p: "Impressions alone never pay rent. Reviewing search rank, advisor inquiries, redemptions, and neighborhood rankings weekly turns marketing into predictable investment."
+            }
+          ],
+          quote: "“Disconnected marketing means paying to educate travelers who then walk into your competitor's door.”"
+        }
+      },
+
+      "dualcity": {
+        cat: "OPERATIONS 03 · 2026",
+        "zh-HK": {
+          navTitle: "深港雙城組織：兼顧品牌質感與內地平台速度",
+          title: "深港雙城組織：如何兼顧香港品牌質感與內地平台速度",
+          lead: "香港市場的本地生活運營長期存在結構性斷層：本地傳統代理缺乏內地社媒算法網感，純遠程內地外包又難以守住香港門店的現場細節與調性。",
+          sections: [
+            {
+              h: "01. 香港現場實勘：決定品牌能否立得住",
+              p: "實體門店的空間光影、菜品色澤、服務語境與香港本地客群習慣，絕不是靠遠程收幾張手機照片就能拍出來的。香港團隊親臨門店實勘與面對面溝通，確保每一次內容輸出都不損耗品牌長期價值。"
+            },
+            {
+              h: "02. 深圳交付中台：對齊內地一線平台實時演算法",
+              p: "小紅書搜尋權重、抖音短視頻節奏與點評榜單規則每季都在迭代。深圳一線內容與技術團隊處於內地互聯網生態核心，能將最新內容範式與實時熱點高速轉化為門店可用的執行方案。"
+            },
+            {
+              h: "03. 內部 AI 工作台＋實戰專家：效率與品控並存",
+              p: "我們反對用 AI 批量生成毫無靈魂的水帖；在泓昇，內部 AI 工作台專門承擔 40,000+ 門店數據監測、商圈異動預警與週報整理，而策略制定與每一篇面向消費者的內容均由資深實戰專家把關。"
+            }
+          ],
+          quote: "「真正的雙城協同，不是把執行外包到對岸，而是把香港的品牌質感與深圳的演算法速度整合進同一支團隊。」"
+        },
+        "zh-CN": {
+          navTitle: "深港双城组织：兼顾品牌质感与内地平台速度",
+          title: "深港双城组织：如何兼顾香港品牌质感与内地平台速度",
+          lead: "香港市场的本地生活运营长期存在结构性断层：本地传统代理缺乏内地社媒算法网感，纯远程内地外包又难以守住香港门店的现场细节与调性。",
+          sections: [
+            {
+              h: "01. 香港现场实勘：决定品牌能否立得住",
+              p: "实体门店的空间光影、菜品色泽、服务语境与香港本地客群习惯，绝不是靠远程收几张手机照片就能拍出来的。香港团队亲临门店实勘与面对面沟通，确保每一次内容输出都不损耗品牌长期价值。"
+            },
+            {
+              h: "02. 深圳交付中台：对齐内地一线平台实时算法",
+              p: "小红书搜索权重、抖音短视频节奏与点评榜单规则每季都在迭代。深圳一线内容与技术团队处于内地互联网生态核心，能将最新内容范式与实时热点高速转化为门店可用的执行方案。"
+            },
+            {
+              h: "03. 内部 AI 工作台＋实战专家：效率与品控并存",
+              p: "我们反对用 AI 批量生成毫无灵魂的水帖；在泓昇，内部 AI 工作台专门承担 40,000+ 门店数据监测、商圈异动预警与周报整理，而策略制定与每一篇面向消费者的内容均由资深实战专家把关。"
+            }
+          ],
+          quote: "「真正的双城协同，不是把执行外包到对岸，而是把香港的品牌质感与深圳的算法速度整合进同一支团队。」"
+        },
+        "en": {
+          navTitle: "Dual-City Operations: Brand Craft Meets Platform Speed",
+          title: "Dual-City Operations: Merging Hong Kong Brand Craft With Mainland Platform Speed",
+          lead: "Hong Kong operators have long faced a false choice: local agencies slow to Mainland platform shifts, or remote studios disconnected from on-site brand quality.",
+          sections: [
+            {
+              h: "01. Hong Kong On-Site Presence Protects Brand Equity",
+              p: "Lighting, plating, hospitality rituals, and local nuances cannot be captured remotely. Our Lai Chi Kok team works face-to-face on location so every campaign elevates long-term brand perception."
+            },
+            {
+              h: "02. Shenzhen Native Delivery Matches Algorithm Velocity",
+              p: "Search ranking mechanics on Xiaohongshu, Douyin, and Dianping evolve monthly. Our Luohu content and engineering hub operates natively inside that ecosystem."
+            },
+            {
+              h: "03. Internal AI Workbench Paired With Senior Specialists",
+              p: "We never spam automated posts. Our internal AI tools monitor 40,000+ store shifts and compile weekly attribution while experienced operators govern strategy and creative craft."
+            }
+          ],
+          quote: "“True dual-city execution means uniting on-site Hong Kong craft with Shenzhen algorithm velocity inside one accountable team.”"
+        }
+      }
+    };
+
+    const ORDER = ["72h", "unification", "dualcity"];
+    let currentId = new URLSearchParams(window.location.search).get("id");
+    if (!ARTICLES[currentId]) currentId = "72h";
+
+    function renderArticle(lang, withLang) {
+      const listEl = document.getElementById("articleList");
+      const bodyEl = document.getElementById("articleBody");
+
+      listEl.innerHTML = ORDER.map(id => {
+        const a = ARTICLES[id];
+        return `
+          <button type="button" class="art-nav-btn ${id === currentId ? "active" : ""}" data-id="${id}">
+            <span>${a.cat}</span>
+            <b>${a[lang].navTitle}</b>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".art-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentId = btn.getAttribute("data-id");
+          renderArticle(lang, withLang);
+          window.scrollTo({ top: 180, behavior: "smooth" });
+        });
+      });
+
+      const art = ARTICLES[currentId];
+      const d = art[lang];
+      const ctaText = { "zh-HK": "與我們探討貴品牌的增長機會 →", "zh-CN": "与我们探讨贵品牌的增长机会 →", "en": "Discuss Growth Opportunities With Our Team →" }[lang];
+      bodyEl.innerHTML = `
+        <div class="art-kicker">${art.cat}</div>
+        <h2 class="art-h2">${d.title}</h2>
+        <p class="art-lead">${d.lead}</p>
+        ${d.sections.map(s => `<div class="art-section"><h3>${s.h}</h3><p>${s.p}</p></div>`).join("")}
+        <div class="art-callout">${d.quote}</div>
+        <div style="margin-top:32px;"><a href="${withLang("contact.html")}" class="btn-primary">${ctaText}</a></div>
+      `;
+    }
+
+    window.onLangChange = function (lang, withLang) {
+      renderArticle(lang, withLang);
+    };
+  </script>
+  <script src="js/site.js"></script>
+</body>
+</html>

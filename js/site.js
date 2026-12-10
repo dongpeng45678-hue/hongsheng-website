@@ -1,0 +1,343 @@
+/* ==========================================================================
+   HONGSHENG (泓昇) — Multi-Page Corporate Website Engine
+   Shared Header/Footer, Cross-Page Trilingual i18n (Default: zh-HK),
+   Home Kinetic Stage, Insights Reader & Contact Routing Form
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const PAGE = document.body.getAttribute("data-page") || "home";
+  let currentLang = "zh-HK";
+
+  const COMMON = {
+    "zh-HK": {
+      nav_services: "核心服務",
+      nav_sectors: "行業實踐",
+      nav_insights: "研究洞察",
+      nav_about: "關於泓昇",
+      nav_contact: "開啟對話",
+      ft_headline: '把好門店，<br>交給懂增長的團隊<span class="dot">.</span>',
+      ft_cta: "預約項目商洽 →",
+      ft_col_nav: "網站導覽",
+      ft_col_srv: "核心能力",
+      ft_col_off: "雙城辦公室",
+      ft_s1: "小紅書增長運營",
+      ft_s2: "抖音本地生活",
+      ft_s3: "大眾點評精細運營",
+      ft_s4: "Meta 與 GEO 協同",
+      ft_hk_t: "香港 · 荔枝角",
+      ft_hk_d: "品牌顧問與門店現場實勘中心",
+      ft_sz_t: "深圳 · 羅湖大劇院",
+      ft_sz_d: "內容創意交付與 AI 研發中台",
+      ft_copy: "© 2026 泓昇增長運營有限公司（擬註冊抬頭）· HONG KONG × SHENZHEN"
+    },
+    "zh-CN": {
+      nav_services: "核心服务",
+      nav_sectors: "行业实践",
+      nav_insights: "研究洞察",
+      nav_about: "关于泓昇",
+      nav_contact: "开启对话",
+      ft_headline: '把好门店，<br>交给懂增长的团队<span class="dot">.</span>',
+      ft_cta: "预约项目商洽 →",
+      ft_col_nav: "网站导览",
+      ft_col_srv: "核心能力",
+      ft_col_off: "双城办公室",
+      ft_s1: "小红书增长运营",
+      ft_s2: "抖音本地生活",
+      ft_s3: "大众点评精细运营",
+      ft_s4: "Meta 与 GEO 协同",
+      ft_hk_t: "香港 · 荔枝角",
+      ft_hk_d: "品牌顾问与门店现场实勘中心",
+      ft_sz_t: "深圳 · 罗湖大剧院",
+      ft_sz_d: "内容创意交付与 AI 研发中台",
+      ft_copy: "© 2026 泓昇增长运营有限公司（拟注册抬头）· HONG KONG × SHENZHEN"
+    },
+    "en": {
+      nav_services: "Services",
+      nav_sectors: "Sectors",
+      nav_insights: "Insights",
+      nav_about: "About",
+      nav_contact: "Contact",
+      ft_headline: 'BUILD LASTING<br>LOCAL GROWTH<span class="dot">.</span>',
+      ft_cta: "Start a Conversation →",
+      ft_col_nav: "Navigation",
+      ft_col_srv: "Capabilities",
+      ft_col_off: "Offices",
+      ft_s1: "Xiaohongshu Growth",
+      ft_s2: "Douyin Local Life",
+      ft_s3: "Dazhong Dianping",
+      ft_s4: "Meta & GEO Systems",
+      ft_hk_t: "Hong Kong · Lai Chi Kok",
+      ft_hk_d: "Client Advisory & On-Site Production",
+      ft_sz_t: "Shenzhen · Luohu",
+      ft_sz_d: "Native Content Ops & Internal AI Lab",
+      ft_copy: "© 2026 HONGSHENG GROWTH OPERATIONS LIMITED · HONG KONG × SHENZHEN"
+    }
+  };
+
+  function detectLang() {
+    const q = new URLSearchParams(window.location.search).get("lang");
+    if (q && COMMON[q]) return q;
+    return "zh-HK";
+  }
+
+  function withLang(href) {
+    if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("http")) return href;
+    const [baseHashSplit, hash] = href.split("#");
+    const [path, qs] = baseHashSplit.split("?");
+    const params = new URLSearchParams(qs || "");
+    if (currentLang === "zh-HK") {
+      params.delete("lang");
+    } else {
+      params.set("lang", currentLang);
+    }
+    const qStr = params.toString();
+    return path + (qStr ? "?" + qStr : "") + (hash ? "#" + hash : "");
+  }
+
+  function renderChrome() {
+    const t = COMMON[currentLang];
+    const header = document.getElementById("siteHeader");
+    if (header) {
+      header.innerHTML = `
+        <header class="nav">
+          <div class="wrap nav-inner">
+            <a href="${withLang("index.html")}" class="brand" aria-label="泓昇 HONGSHENG">
+              <img src="assets/brand/hongsheng-mark-light.svg" alt="泓昇">
+              <span class="brand-cn">泓昇</span>
+              <span class="brand-en">HONGSHENG</span>
+            </a>
+
+            <nav class="nav-mid" aria-label="主導航">
+              <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
+              <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
+              <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
+              <a href="${withLang("about.html")}" class="${PAGE === "about" ? "active" : ""}">${t.nav_about}</a>
+            </nav>
+
+            <div class="nav-right">
+              <div class="lang-pill" role="group" aria-label="語言切換">
+                <button type="button" class="lang-btn ${currentLang === "zh-HK" ? "active" : ""}" data-lang="zh-HK">繁</button>
+                <button type="button" class="lang-btn ${currentLang === "zh-CN" ? "active" : ""}" data-lang="zh-CN">简</button>
+                <button type="button" class="lang-btn ${currentLang === "en" ? "active" : ""}" data-lang="en">EN</button>
+              </div>
+              <a href="${withLang("contact.html")}" class="nav-contact">${t.nav_contact}</a>
+              <button type="button" class="menu-toggle" id="menuToggle" aria-label="菜單">☰</button>
+            </div>
+          </div>
+        </header>
+        <div class="mobile-nav" id="mobileNav">
+          <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">泓昇 HONGSHENG</a>
+          <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
+          <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
+          <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
+          <a href="${withLang("about.html")}" class="${PAGE === "about" ? "active" : ""}">${t.nav_about}</a>
+          <a href="${withLang("contact.html")}" class="${PAGE === "contact" ? "active" : ""}">${t.nav_contact}</a>
+        </div>
+      `;
+
+      header.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
+      });
+      const mt = document.getElementById("menuToggle");
+      const mn = document.getElementById("mobileNav");
+      if (mt && mn) {
+        mt.addEventListener("click", () => mn.classList.toggle("open"));
+      }
+    }
+
+    const footer = document.getElementById("siteFooter");
+    if (footer) {
+      footer.innerHTML = `
+        <footer class="site-footer">
+          <div class="wrap">
+            <div class="ft-top">
+              <div>
+                <div class="ft-headline">${t.ft_headline}</div>
+                <a href="${withLang("contact.html")}" class="btn-red">${t.ft_cta}</a>
+              </div>
+              <div>
+                <div class="ft-col-lbl">${t.ft_col_nav}</div>
+                <ul class="ft-links">
+                  <li><a href="${withLang("services.html")}">${t.nav_services}</a></li>
+                  <li><a href="${withLang("sectors.html")}">${t.nav_sectors}</a></li>
+                  <li><a href="${withLang("insights.html")}">${t.nav_insights}</a></li>
+                  <li><a href="${withLang("about.html")}">${t.nav_about}</a></li>
+                  <li><a href="${withLang("contact.html")}">${t.nav_contact}</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="ft-col-lbl">${t.ft_col_srv}</div>
+                <ul class="ft-links">
+                  <li><a href="${withLang("services.html#xhs")}">${t.ft_s1}</a></li>
+                  <li><a href="${withLang("services.html#douyin")}">${t.ft_s2}</a></li>
+                  <li><a href="${withLang("services.html#dianping")}">${t.ft_s3}</a></li>
+                  <li><a href="${withLang("services.html#metageo")}">${t.ft_s4}</a></li>
+                </ul>
+              </div>
+              <div>
+                <div class="ft-col-lbl">${t.ft_col_off}</div>
+                <div class="ft-office"><b>${t.ft_hk_t}</b>${t.ft_hk_d}</div>
+                <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
+                <div class="ft-office mono" style="color:#FFFFFF;">partners@hongsheng.hk</div>
+              </div>
+            </div>
+            <div class="ft-bottom">
+              <a href="${withLang("index.html")}" class="ft-brand">
+                <img src="assets/brand/hongsheng-mark-dark.svg" alt="泓昇">
+                <span>泓昇 HONGSHENG</span>
+              </a>
+              <span>${t.ft_copy}</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+  }
+
+  function applyPageI18n() {
+    document.documentElement.lang = currentLang;
+    const dict = (window.PAGE_I18N && window.PAGE_I18N[currentLang]) || {};
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll("a[data-route]").forEach(a => {
+      a.setAttribute("href", withLang(a.getAttribute("data-route")));
+    });
+    if (typeof window.onLangChange === "function") {
+      window.onLangChange(currentLang, withLang);
+    }
+  }
+
+  function setLang(lang) {
+    if (!COMMON[lang]) lang = "zh-HK";
+    currentLang = lang;
+    renderChrome();
+    applyPageI18n();
+  }
+
+  // Expose helper
+  window.HS = {
+    getLang: () => currentLang,
+    withLang
+  };
+
+  // ==================== HOME CANVAS (ONLY ON HOME PAGE) ====================
+  function initHomeCanvas() {
+    const canvas = document.getElementById("kineticCanvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const modeBtn = document.getElementById("stageModeBtn");
+    let mode = "flow";
+    let mx = 0.5, my = 0.5;
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let tick = 80;
+
+    if (modeBtn) {
+      modeBtn.addEventListener("click", () => {
+        mode = mode === "flow" ? "grid" : "flow";
+        modeBtn.textContent = mode === "flow" ? "MODE: 72H FLOW ↗" : "MODE: DATA GRID ↗";
+      });
+    }
+
+    function resize() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      w = Math.max(300, Math.floor(r.width));
+      h = Math.max(260, Math.floor(r.height));
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    canvas.parentElement.addEventListener("mousemove", e => {
+      const r = canvas.parentElement.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width;
+      my = (e.clientY - r.top) / r.height;
+    });
+
+    const signals = Array.from({ length: 26 }, (_, i) => ({
+      lane: (i % 7) - 3,
+      phase: (i * 0.137) % 1,
+      speed: 0.002 + (i % 4) * 0.0005,
+      red: i % 3 === 0
+    }));
+
+    function draw() {
+      tick += 0.014;
+      ctx.fillStyle = "#0B0C0F";
+      ctx.fillRect(0, 0, w, h);
+
+      const cols = [0.12, 0.37, 0.63, 0.88];
+      const lbls = ["01 SEARCH", "02 SEEDING", "03 TRUST", "04 FOOTFALL"];
+      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < cols.length; i++) {
+        const sx = w * cols[i];
+        ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx, h); ctx.stroke();
+        if (w > 560) {
+          ctx.fillStyle = i === 3 ? "rgba(220,75,58,0.75)" : "rgba(255,255,255,0.28)";
+          ctx.font = "600 10px 'SF Mono', Menlo, monospace";
+          ctx.fillText(lbls[i], sx + 8, 66);
+        }
+      }
+
+      if (mode === "flow") {
+        const cy = h * 0.52 + (my - 0.5) * 14;
+        for (let l = -3; l <= 3; l++) {
+          ctx.beginPath();
+          ctx.strokeStyle = (l === 0 || l === -2 || l === 2) ? "rgba(220,75,58,0.34)" : "rgba(255,255,255,0.09)";
+          ctx.lineWidth = l === 0 ? 1.7 : 1;
+          for (let x = 0; x <= w; x += 14) {
+            const p = x / w;
+            const spread = 1 - Math.pow(p, 1.35) * 0.86;
+            const wave = Math.sin(p * 6 - tick * 1.35 + l * 0.7) * (9 * spread);
+            const y = cy + l * (h * 0.115) * spread + wave;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        signals.forEach(s => {
+          const p = (s.phase + tick * s.speed * 18) % 1;
+          const x = p * w;
+          const spread = 1 - Math.pow(p, 1.35) * 0.86;
+          const wave = Math.sin(p * 6 - tick * 1.35 + s.lane * 0.7) * (9 * spread);
+          const y = cy + s.lane * (h * 0.115) * spread + wave;
+          ctx.fillStyle = s.red ? "#DC4B3A" : "rgba(255,255,255,0.72)";
+          ctx.beginPath(); ctx.arc(x, y, s.red ? 3 : 2, 0, Math.PI * 2); ctx.fill();
+        });
+        const fx = w * 0.88;
+        ctx.strokeStyle = "rgba(220,75,58,0.45)";
+        ctx.beginPath(); ctx.arc(fx, cy, 18 + Math.sin(tick * 2.2) * 5, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#DC4B3A";
+        ctx.beginPath(); ctx.arc(fx, cy, 4.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        const gx = 16, gy = 7;
+        for (let r = 0; r < gy; r++) {
+          for (let c = 0; c < gx; c++) {
+            const x = (w / (gx + 1)) * (c + 1);
+            const y = (h / (gy + 1)) * (r + 1);
+            const active = Math.hypot(x - mx * w, y - my * h) < 130 || ((r * 5 + c) % 11 === 0);
+            ctx.fillStyle = active ? "#DC4B3A" : "rgba(255,255,255,0.22)";
+            const sz = active ? 5 : 2.4;
+            ctx.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  // Boot
+  currentLang = detectLang();
+  renderChrome();
+  applyPageI18n();
+  initHomeCanvas();
+})();

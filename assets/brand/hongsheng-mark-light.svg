@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- HONGSHENG H-Rise Official Brand Mark (Exact Approved Bevel, Light BG) -->
+  <g transform="translate(8, 8) scale(0.048)">
+    <!-- Left Upper Stem (30° bottom bevel) -->
+    <polygon points="0,0 218,0 218,402 0,526" fill="#16171C"/>
+    <!-- Left Lower Stem + Ascending Bridge (seamless single path) -->
+    <polygon points="0,664 782,218 782,468 218,789 218,1000 0,1000" fill="#16171C"/>
+    <!-- Right Lower Stem (collinear 30° top bevel) -->
+    <polygon points="782,468 1000,344 1000,1000 782,1000" fill="#16171C"/>
+    <!-- Top-Right Vermilion Growth Square -->
+    <rect x="782" y="0" width="218" height="218" fill="#C43C2A"/>
+  </g>
+</svg>
