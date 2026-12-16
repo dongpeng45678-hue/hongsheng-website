@@ -33,7 +33,7 @@
       ft_hk_d: "品牌顧問與門店現場實勘中心",
       ft_sz_t: "深圳 · 羅湖大劇院",
       ft_sz_d: "內容創意交付與 AI 研發中台",
-      ft_copy: "© 2026 泓昇運營有限公司 AquaRise Ops Limited（擬註冊抬頭）· HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 泓昇運營 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "zh-CN": {
       nav_services: "核心服务",
@@ -57,7 +57,7 @@
       ft_hk_d: "品牌顾问与门店现场实勘中心",
       ft_sz_t: "深圳 · 罗湖大剧院",
       ft_sz_d: "内容创意交付与 AI 研发中台",
-      ft_copy: "© 2026 泓昇运营有限公司 AquaRise Ops Limited（拟注册抬头）· HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 泓昇运营 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "en": {
       nav_services: "Services",
@@ -81,7 +81,7 @@
       ft_hk_d: "Client Advisory & On-Site Production",
       ft_sz_t: "Shenzhen · Luohu",
       ft_sz_d: "Native Content Ops & Internal AI Lab",
-      ft_copy: "© 2026 AQUARISE OPS LIMITED · HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 AQUARISE OPS · HONG KONG × SHENZHEN"
     }
   };
 
@@ -195,7 +195,7 @@
                 <div class="ft-col-lbl">${t.ft_col_off}</div>
                 <div class="ft-office"><b>${t.ft_hk_t}</b>${t.ft_hk_d}</div>
                 <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
-                <div class="ft-office mono" style="color:#FFFFFF;">partners@aquariseops.ai</div>
+                <div class="ft-office mono"><a href="mailto:partners@aquariseops.ai" style="color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:2px;">partners@aquariseops.ai</a></div>
               </div>
             </div>
             <div class="ft-bottom">

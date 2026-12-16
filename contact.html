@@ -34,8 +34,9 @@
           </div>
           <div class="contact-info-box">
             <span>DIRECT CHANNELS</span>
-            <b class="mono">partners@aquariseops.ai</b>
-            <p class="mono" style="margin-top:6px;">WhatsApp: +852 [上線前填入實號]<br>WeChat: [上線前填入實號]</p>
+            <b class="mono"><a href="mailto:partners@aquariseops.ai" style="border-bottom:1px solid currentColor;">partners@aquariseops.ai</a></b>
+            <p data-i18n="dc_d" style="margin-top:8px;">商務合作直達郵箱 · 1 個工作日內回覆並安排香港 / 深圳團隊 WhatsApp 或微信專線對接。</p>
+            <a href="mailto:partners@aquariseops.ai?subject=%E3%80%90%E9%A0%85%E7%9B%AE%E5%95%86%E6%B4%BD%E3%80%91%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%20AquaRise%20Ops" class="btn-outline" style="margin-top:14px;width:100%;" data-i18n="btn_direct_mail">一鍵發送電郵至 partners@aquariseops.ai →</a>
           </div>
         </div>
 
@@ -87,9 +88,12 @@
           </form>
 
           <div class="brief-box" id="briefBox">
-            <strong style="font-size:13.5px;" data-i18n="br_t">項目商洽摘要（可直接複製發送至 WhatsApp / 微信）</strong>
+            <strong style="font-size:13.5px;" data-i18n="br_t">項目商洽摘要已就緒（可一鍵直發電郵或複製至 WhatsApp / 微信）</strong>
             <pre id="briefOut"></pre>
-            <button type="button" class="btn-primary" style="width:100%;" id="copyBriefBtn" data-i18n="btn_copy">一鍵複製摘要</button>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <a href="mailto:partners@aquariseops.ai" class="btn-red" style="width:100%;text-align:center;" id="sendMailBtn" data-i18n="btn_mail">一鍵直接發郵件到 partners@aquariseops.ai →</a>
+              <button type="button" class="btn-primary" style="width:100%;" id="copyBriefBtn" data-i18n="btn_copy">一鍵複製摘要（發送至 WhatsApp / 微信）</button>
+            </div>
           </div>
         </div>
       </div>
@@ -105,33 +109,42 @@
         lead: "無論你想了解同商圈競品的線上表現，抑或規劃下一季度的跨平台增長方案，填寫基本資料後我們將於 1 個工作日內與你對接。",
         hk_t: "香港 · 荔枝角", hk_d: "歡迎預約面對面項目溝通或香港門店現場實勘。",
         sz_t: "深圳 · 羅湖大劇院", sz_d: "內容交付中心與內部數據工作台團隊駐地，同步承接深圳商戶北上港客增長業務。",
+        dc_d: "商務合作直達郵箱 · 1 個工作日內回覆並安排香港 / 深圳團隊 WhatsApp 或微信專線對接。",
+        btn_direct_mail: "一鍵直接發郵件到 partners@aquariseops.ai →",
         fm_k: "PROJECT INQUIRY",
         l_city: "門店所在城市 *", l_scope: "主要合作方向 *", l_store: "品牌 / 門店名稱 *",
         l_sector: "所屬行業與商圈 *", l_contact: "您的姓名與 WhatsApp / 微信號 *", l_note: "希望探討的目標或現狀（選填）",
-        btn_sub: "生成商洽摘要並準備發送 →", br_t: "項目商洽摘要（可直接複製發送至 WhatsApp / 微信）",
-        btn_copy: "一鍵複製摘要", copied: "已複製到剪貼板 ✓"
+        btn_sub: "生成商洽摘要並準備發送 →", br_t: "項目商洽摘要已就緒（可一鍵直發電郵或複製至 WhatsApp / 微信）",
+        btn_mail: "一鍵直接發郵件到 partners@aquariseops.ai →",
+        btn_copy: "一鍵複製摘要（發送至 WhatsApp / 微信）", copied: "已複製到剪貼板 ✓"
       },
       "zh-CN": {
         h1: "与泓昇运营团队开启一场实战对话",
         lead: "无论你想了解同商圈竞品的线上表现，抑或规划下一季度的跨平台增长方案，填写基本资料后我们将在 1 个工作日内与你对接。",
         hk_t: "香港 · 荔枝角", hk_d: "欢迎预约面对面项目沟通或香港门店现场实勘。",
         sz_t: "深圳 · 罗湖大剧院", sz_d: "内容交付中心与内部数据工作台团队驻地，同步承接深圳商户北上港客增长业务。",
+        dc_d: "商务合作直达邮箱 · 1 个工作日内回复并安排香港 / 深圳团队 WhatsApp 或微信专线对接。",
+        btn_direct_mail: "一键直接发邮件到 partners@aquariseops.ai →",
         fm_k: "PROJECT INQUIRY",
         l_city: "门店所在城市 *", l_scope: "主要合作方向 *", l_store: "品牌 / 门店名称 *",
         l_sector: "所属行业与商圈 *", l_contact: "您的姓名与 WhatsApp / 微信号 *", l_note: "希望探讨的目标或现状（选填）",
-        btn_sub: "生成商洽摘要并准备发送 →", br_t: "项目商洽摘要（可直接复制发送至 WhatsApp / 微信）",
-        btn_copy: "一键复制摘要", copied: "已复制到剪贴板 ✓"
+        btn_sub: "生成商洽摘要并准备发送 →", br_t: "项目商洽摘要已就绪（可一键直发电邮或复制至 WhatsApp / 微信）",
+        btn_mail: "一键直接发邮件到 partners@aquariseops.ai →",
+        btn_copy: "一键复制摘要（发送至 WhatsApp / 微信）", copied: "已复制到剪贴板 ✓"
       },
       "en": {
         h1: "Start a Practical Growth Conversation",
         lead: "Whether you want to benchmark district competitors or plan your next quarterly campaign, share a few details and our team will respond within 1 business day.",
         hk_t: "Hong Kong · Lai Chi Kok", hk_d: "Available for in-person meetings and on-site Hong Kong venue visits.",
         sz_t: "Shenzhen · Luohu Grand Theater", sz_d: "Content operations & internal AI workbench hub, also supporting Shenzhen northbound merchants.",
+        dc_d: "Direct partner desk · Replies within 1 business day with dedicated HK / SZ WhatsApp or WeChat follow-up.",
+        btn_direct_mail: "Email partners@aquariseops.ai Directly →",
         fm_k: "PROJECT INQUIRY",
         l_city: "City *", l_scope: "Area of Focus *", l_store: "Brand / Venue Name *",
         l_sector: "Sector & District *", l_contact: "Your Name & WhatsApp / WeChat *", l_note: "Goals or Current Context (Optional)",
-        btn_sub: "Generate Inquiry Brief →", br_t: "Inquiry Summary (Ready to Send via WhatsApp / WeChat)",
-        btn_copy: "Copy Inquiry Brief", copied: "Copied to Clipboard ✓"
+        btn_sub: "Generate Inquiry Brief →", br_t: "Inquiry Summary Ready (Send Directly via Email or Copy for WhatsApp / WeChat)",
+        btn_mail: "Send Email Directly to partners@aquariseops.ai →",
+        btn_copy: "Copy Brief for WhatsApp / WeChat", copied: "Copied to Clipboard ✓"
       }
     };
 
@@ -147,19 +160,29 @@
       const box = document.getElementById("briefBox");
       const out = document.getElementById("briefOut");
       const cp = document.getElementById("copyBriefBtn");
+      const mailBtn = document.getElementById("sendMailBtn");
 
       form.addEventListener("submit", e => {
         e.preventDefault();
+        const storeVal = document.getElementById("cStore").value.trim();
         const lines = [
           "【泓昇運營 AquaRise Ops · 項目商洽】",
           "所在城市：" + document.getElementById("cCity").value,
           "合作方向：" + document.getElementById("cScope").value,
-          "品牌/門店：" + document.getElementById("cStore").value.trim(),
+          "品牌/門店：" + storeVal,
           "行業與商圈：" + document.getElementById("cSector").value.trim(),
           "聯絡方式：" + document.getElementById("cContact").value.trim(),
           "補充說明：" + (document.getElementById("cNote").value.trim() || "預約項目溝通與同商圈對標簡報")
         ];
-        out.textContent = lines.join("\n");
+        const bodyText = lines.join("\n");
+        out.textContent = bodyText;
+        if (mailBtn) {
+          const subject = "【項目商洽】" + storeVal + " — 泓昇運營 AquaRise Ops";
+          mailBtn.setAttribute(
+            "href",
+            "mailto:partners@aquariseops.ai?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText)
+          );
+        }
         box.classList.add("show");
       });
 
