@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>開啟對話 Contact — 泓昇運營 AquaRise Ops</title>
+  <meta name="description" content="與泓昇運營 AquaRise Ops 團隊開啟實戰商洽：預約同商圈競品數據診斷簡報或規劃跨平台本地生活增長方案。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aquariseops.ai/contact.html">
+  <meta property="og:title" content="開啟對話 Contact — 泓昇運營 AquaRise Ops">
+  <meta property="og:description" content="預約同商圈競品數據診斷或跨平台增長方案對接，1 個工作日內極速響應。">
+  <meta property="og:image" content="https://aquariseops.ai/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://aquariseops.ai/contact.html">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -116,7 +124,13 @@
         l_sector: "所屬行業與商圈 *", l_contact: "您的姓名與 WhatsApp / 微信號 *", l_note: "希望探討的目標或現狀（選填）",
         btn_sub: "生成商洽摘要並準備發送 →", br_t: "項目商洽摘要已就緒（可一鍵直發電郵或複製至 WhatsApp / 微信）",
         btn_mail: "一鍵直接發郵件到 partners@aquariseops.ai →",
-        btn_copy: "一鍵複製摘要（發送至 WhatsApp / 微信）", copied: "已複製到剪貼板 ✓"
+        btn_copy: "一鍵複製摘要（發送至 WhatsApp / 微信）", copied: "已複製到剪貼板 ✓",
+        ph_store: "例如：尖沙咀 XX 燒肉 / 中環 XX 醫美",
+        ph_sector: "例如：餐飲 · 尖沙咀 / 零售 · 銅鑼灣",
+        ph_contact: "例如：陳先生 · +852 XXXX XXXX",
+        ph_note: "例如：希望提升平日內地赴港客流、優化小紅書與大眾點評轉化……",
+        cities: ["香港 Hong Kong", "深圳 Shenzhen", "香港與深圳雙城 HK & SZ"],
+        scopes: ["小紅書＋抖音＋點評一體化代運營", "同商圈競品數據診斷簡報", "Meta 本地協同與 GEO 佈局", "連鎖集團多門店增長定制"]
       },
       "zh-CN": {
         h1: "与泓昇运营团队开启一场实战对话",
@@ -130,7 +144,13 @@
         l_sector: "所属行业与商圈 *", l_contact: "您的姓名与 WhatsApp / 微信号 *", l_note: "希望探讨的目标或现状（选填）",
         btn_sub: "生成商洽摘要并准备发送 →", br_t: "项目商洽摘要已就绪（可一键直发电邮或复制至 WhatsApp / 微信）",
         btn_mail: "一键直接发邮件到 partners@aquariseops.ai →",
-        btn_copy: "一键复制摘要（发送至 WhatsApp / 微信）", copied: "已复制到剪贴板 ✓"
+        btn_copy: "一键复制摘要（发送至 WhatsApp / 微信）", copied: "已复制到剪贴板 ✓",
+        ph_store: "例如：尖沙咀 XX 烧肉 / 中环 XX 医美",
+        ph_sector: "例如：餐饮 · 尖沙咀 / 零售 · 铜锣湾",
+        ph_contact: "例如：陈先生 · +852 XXXX XXXX",
+        ph_note: "例如：希望提升平日内地赴港客流、优化小红书与大众点评转化……",
+        cities: ["香港 Hong Kong", "深圳 Shenzhen", "香港与深圳双城 HK & SZ"],
+        scopes: ["小红书＋抖音＋点评一体化代运营", "同商圈竞品数据诊断简报", "Meta 本地协同与 GEO 布局", "连锁集团多门店增长定制"]
       },
       "en": {
         h1: "Start a Practical Growth Conversation",
@@ -144,17 +164,47 @@
         l_sector: "Sector & District *", l_contact: "Your Name & WhatsApp / WeChat *", l_note: "Goals or Current Context (Optional)",
         btn_sub: "Generate Inquiry Brief →", br_t: "Inquiry Summary Ready (Send Directly via Email or Copy for WhatsApp / WeChat)",
         btn_mail: "Send Email Directly to partners@aquariseops.ai →",
-        btn_copy: "Copy Brief for WhatsApp / WeChat", copied: "Copied to Clipboard ✓"
+        btn_copy: "Copy Brief for WhatsApp / WeChat", copied: "Copied to Clipboard ✓",
+        ph_store: "e.g., Tsim Sha Tsui Yakiniku / Central Clinic",
+        ph_sector: "e.g., F&B · Tsim Sha Tsui / Retail · Causeway Bay",
+        ph_contact: "e.g., David Chan · +852 XXXX XXXX",
+        ph_note: "e.g., Grow weekday traveler footfall and unify Xiaohongshu & Dianping conversion...",
+        cities: ["Hong Kong", "Shenzhen", "Hong Kong & Shenzhen Dual-City"],
+        scopes: ["Unified Xiaohongshu + Douyin + Dianping Ops", "District Competitor Data Benchmark", "Local Meta & GEO Architecture", "Multi-Venue Group Retainer"]
+      }
+    };
+
+    window.onLangChange = function (lang) {
+      const d = window.PAGE_I18N[lang] || window.PAGE_I18N["zh-HK"];
+      const setPh = (id, v) => { const el = document.getElementById(id); if (el && v) el.setAttribute("placeholder", v); };
+      setPh("cStore", d.ph_store);
+      setPh("cSector", d.ph_sector);
+      setPh("cContact", d.ph_contact);
+      setPh("cNote", d.ph_note);
+      const syncSel = (id, arr) => {
+        const sel = document.getElementById(id);
+        if (!sel || !arr) return;
+        const idx = Math.max(0, sel.selectedIndex);
+        sel.innerHTML = arr.map(v => `<option value="${v}">${v}</option>`).join("");
+        sel.selectedIndex = Math.min(idx, arr.length - 1);
+      };
+      syncSel("cCity", d.cities);
+      syncSel("cScope", d.scopes);
+      const sectorPreset = new URLSearchParams(window.location.search).get("sector");
+      const presetByLang = {
+        "zh-HK": { dining: "餐飲 F&B", beauty: "醫美與康養 Aesthetics", retail: "零售與名店 Retail", nightlife: "酒店 / 酒吧 / 雙向消費" },
+        "zh-CN": { dining: "餐饮 F&B", beauty: "医美与康养 Aesthetics", retail: "零售与名店 Retail", nightlife: "酒店 / 酒吧 / 双向消费" },
+        "en": { dining: "Dining & F&B", beauty: "Aesthetics & Wellness", retail: "Retail & Specialty", nightlife: "Hotels · Bars · Dual-City" }
+      }[lang] || {};
+      const secEl = document.getElementById("cSector");
+      if (sectorPreset && presetByLang[sectorPreset] && secEl && (!secEl.dataset.userEdited)) {
+        secEl.value = presetByLang[sectorPreset];
       }
     };
 
     (function () {
-      const sectorPreset = new URLSearchParams(window.location.search).get("sector");
-      const mapSector = { dining: "餐飲 F&B", beauty: "醫美與康養 Aesthetics", retail: "零售與名店 Retail", nightlife: "酒店 / 酒吧 / 雙向消費" };
-      if (sectorPreset && mapSector[sectorPreset]) {
-        const el = document.getElementById("cSector");
-        if (el) el.value = mapSector[sectorPreset];
-      }
+      const secInput = document.getElementById("cSector");
+      if (secInput) secInput.addEventListener("input", () => { secInput.dataset.userEdited = "1"; });
 
       const form = document.getElementById("contactForm");
       const box = document.getElementById("briefBox");

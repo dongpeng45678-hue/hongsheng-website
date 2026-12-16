@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — 泓昇運營 AquaRise Ops</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="404">
+  <div id="siteHeader"></div>
+
+  <main>
+    <section class="page-hero dark" style="min-height:66vh;display:flex;align-items:center;">
+      <div class="wrap">
+        <div class="kicker"><i style="background:var(--red-bright);"></i><span style="color:var(--red-bright);">404 · PAGE NOT FOUND</span></div>
+        <h1 data-i18n="h1">找不到你訪問的頁面</h1>
+        <p data-i18n="lead" style="max-width:560px;">該連結可能已變更或輸入有誤。你可以直接返回泓昇運營首頁，或開啟項目商洽對話。</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px;">
+          <a href="/index.html" data-route="/index.html" class="btn-red" data-i18n="btn_home">返回官網首頁 →</a>
+          <a href="/contact.html" data-route="/contact.html" class="btn-outline" style="color:#FFFFFF;border-color:rgba(255,255,255,0.28);" data-i18n="btn_contact">開啟商洽對話</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script>
+    window.PAGE_I18N = {
+      "zh-HK": {
+        h1: "找不到你訪問的頁面",
+        lead: "該連結可能已變更或輸入有誤。你可以直接返回泓昇運營首頁，或開啟項目商洽對話。",
+        btn_home: "返回官網首頁 →",
+        btn_contact: "開啟商洽對話"
+      },
+      "zh-CN": {
+        h1: "找不到你访问的页面",
+        lead: "该链接可能已变更或输入有误。你可以直接返回泓昇运营首页，或开启项目商洽对话。",
+        btn_home: "返回官网首页 →",
+        btn_contact: "开启商洽对话"
+      },
+      "en": {
+        h1: "Page Not Found",
+        lead: "The link you followed may have moved or contains a typo. Return to the AquaRise Ops homepage or start a conversation with our team.",
+        btn_home: "Back to Homepage →",
+        btn_contact: "Contact Our Team"
+      }
+    };
+  </script>
+  <script src="/js/site.js"></script>
+</body>
+</html>

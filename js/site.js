@@ -12,6 +12,7 @@
 
   const COMMON = {
     "zh-HK": {
+      nav_home: "首頁",
       nav_services: "核心服務",
       nav_sectors: "行業實踐",
       nav_insights: "研究洞察",
@@ -36,6 +37,7 @@
       ft_copy: "© 2026 泓昇運營 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "zh-CN": {
+      nav_home: "首页",
       nav_services: "核心服务",
       nav_sectors: "行业实践",
       nav_insights: "研究洞察",
@@ -60,6 +62,7 @@
       ft_copy: "© 2026 泓昇运营 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "en": {
+      nav_home: "Home",
       nav_services: "Services",
       nav_sectors: "Sectors",
       nav_insights: "Insights",
@@ -87,7 +90,14 @@
 
   function detectLang() {
     const q = new URLSearchParams(window.location.search).get("lang");
-    if (q && COMMON[q]) return q;
+    if (q && COMMON[q]) {
+      try { sessionStorage.setItem("hs_lang", q); } catch (_) {}
+      return q;
+    }
+    try {
+      const saved = sessionStorage.getItem("hs_lang");
+      if (saved && COMMON[saved]) return saved;
+    } catch (_) {}
     return "zh-HK";
   }
 
@@ -121,6 +131,7 @@
             </a>
 
             <nav class="nav-mid" aria-label="主導航">
+              <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.nav_home}</a>
               <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
               <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
               <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
@@ -139,7 +150,7 @@
           </div>
         </header>
         <div class="mobile-nav" id="mobileNav">
-          <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.ft_brand}</a>
+          <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.nav_home}</a>
           <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
           <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
           <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
@@ -175,6 +186,7 @@
               <div>
                 <div class="ft-col-lbl">${t.ft_col_nav}</div>
                 <ul class="ft-links">
+                  <li><a href="${withLang("index.html")}">${t.nav_home}</a></li>
                   <li><a href="${withLang("services.html")}">${t.nav_services}</a></li>
                   <li><a href="${withLang("sectors.html")}">${t.nav_sectors}</a></li>
                   <li><a href="${withLang("insights.html")}">${t.nav_insights}</a></li>
@@ -233,6 +245,13 @@
   function setLang(lang) {
     if (!COMMON[lang]) lang = "zh-HK";
     currentLang = lang;
+    try { sessionStorage.setItem("hs_lang", currentLang); } catch (_) {}
+    try {
+      const url = new URL(window.location.href);
+      if (currentLang === "zh-HK") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", currentLang);
+      window.history.replaceState({}, "", url.toString());
+    } catch (_) {}
     renderChrome();
     applyPageI18n();
   }

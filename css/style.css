@@ -27,6 +27,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+section[id] { scroll-margin-top: 96px; }
 body {
   font-family: var(--font-sans);
   background: var(--bg);
@@ -75,7 +76,7 @@ img, svg { display: block; }
   line-height: 1;
 }
 
-.nav-mid { display: flex; align-items: center; gap: 36px; }
+.nav-mid { display: flex; align-items: center; gap: 28px; }
 .nav-mid a {
   font-size: 13.5px;
   font-weight: 500;
