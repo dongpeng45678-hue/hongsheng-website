@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aquariseops.ai/sectors.html">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261216">
 </head>
 <body data-page="sectors">
   <div id="siteHeader"></div>
@@ -28,11 +28,11 @@
     </section>
 
     <div class="sector-nav">
-      <div class="wrap" style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="#dining" class="sec-pill" data-i18n="p1">01 餐飲 / 燒肉日料</a>
-        <a href="#beauty" class="sec-pill" data-i18n="p2">02 醫美 / 美容康養</a>
-        <a href="#retail" class="sec-pill" data-i18n="p3">03 零售 / 藥妝手信</a>
-        <a href="#nightlife" class="sec-pill" data-i18n="p4">04 酒店 / 酒吧 / 深港雙向</a>
+      <div class="wrap">
+        <a href="#dining" class="sec-pill active" data-sec="dining" data-i18n="p1">01 餐飲 / 燒肉日料</a>
+        <a href="#beauty" class="sec-pill" data-sec="beauty" data-i18n="p2">02 醫美 / 美容康養</a>
+        <a href="#retail" class="sec-pill" data-sec="retail" data-i18n="p3">03 零售 / 藥妝手信</a>
+        <a href="#nightlife" class="sec-pill" data-sec="nightlife" data-i18n="p4">04 酒店 / 酒吧 / 深港雙向</a>
       </div>
     </div>
 
@@ -261,8 +261,34 @@
           </section>
         `;
       }).join("");
+      syncActivePill();
     };
+
+    function setActivePill(id) {
+      if (!id) return;
+      document.querySelectorAll(".sec-pill").forEach(p => {
+        const active = p.getAttribute("data-sec") === id;
+        p.classList.toggle("active", active);
+      });
+    }
+
+    function syncActivePill() {
+      const h = (window.location.hash || "").replace("#", "");
+      if (h) setActivePill(h);
+    }
+
+    document.querySelectorAll(".sec-pill").forEach(p => {
+      p.addEventListener("click", () => setActivePill(p.getAttribute("data-sec")));
+    });
+    window.addEventListener("hashchange", syncActivePill);
+    window.addEventListener("scroll", () => {
+      let current = "";
+      document.querySelectorAll(".sector-case").forEach(sec => {
+        if (sec.getBoundingClientRect().top <= 200) current = sec.id;
+      });
+      if (current) setActivePill(current);
+    }, { passive: true });
   </script>
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261216"></script>
 </body>
 </html>

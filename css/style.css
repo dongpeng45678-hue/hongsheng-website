@@ -612,16 +612,19 @@ img, svg { display: block; }
 
 /* ==================== SUB-PAGE: SECTORS DEEP DIVE ==================== */
 .sector-nav {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 28px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 74px;
   background: rgba(255,255,255,0.95);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   z-index: 40;
+}
+.sector-nav .wrap {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 .sec-pill {
   padding: 9px 18px;
@@ -632,10 +635,13 @@ img, svg { display: block; }
   color: var(--ink-2);
   border-radius: 2px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s;
 }
 .sec-pill:hover { border-color: var(--ink); color: var(--ink); }
 .sec-pill.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.sector-case { scroll-margin-top: 156px; }
 
 .sector-case {
   padding: 72px 0;
@@ -962,4 +968,9 @@ img, svg { display: block; }
   .ft-top { grid-template-columns: 1fr; }
   .field-2 { grid-template-columns: 1fr; }
   .form-card { padding: 24px 20px; }
+  .sector-nav { padding: 10px 0; }
+  .sector-nav .wrap { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .sector-nav .wrap::-webkit-scrollbar { display: none; }
+  .sec-pill { padding: 8px 14px; font-size: 12.5px; }
+  .sector-case { scroll-margin-top: 140px; }
 }
