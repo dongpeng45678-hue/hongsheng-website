@@ -22,7 +22,7 @@
       ft_brand: "泓昇運營 · AquaRise Ops",
       nav_contact: "開啟對話",
       ft_headline: '把好門店，<br>交給懂增長的團隊<span class="dot">.</span>',
-      ft_cta: "預約項目商洽 →",
+      ft_cta: "免費預約同商圈診斷 →",
       ft_col_nav: "網站導覽",
       ft_col_srv: "核心能力",
       ft_col_off: "雙城辦公室",
@@ -35,7 +35,9 @@
       ft_sz_t: "深圳 · 羅湖大劇院",
       ft_sz_d: "內容創意交付與 AI 研發中台",
       ft_mail_t: "商務合作與諮詢",
-      ft_mail_d: "點擊直接發送電郵 · 1 個工作日內回覆",
+      ft_mail_d: "點擊發送電郵或 WhatsApp · 1 個工作日內回覆",
+      ft_wa: "WhatsApp 即時諮詢 →",
+      ft_privacy: "私隱政策",
       ft_copy: "© 2026 泓昇運營 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "zh-CN": {
@@ -49,7 +51,7 @@
       ft_brand: "泓昇运营 · AquaRise Ops",
       nav_contact: "开启对话",
       ft_headline: '把好门店，<br>交给懂增长的团队<span class="dot">.</span>',
-      ft_cta: "预约项目商洽 →",
+      ft_cta: "免费预约同商圈诊断 →",
       ft_col_nav: "网站导览",
       ft_col_srv: "核心能力",
       ft_col_off: "双城办公室",
@@ -62,7 +64,9 @@
       ft_sz_t: "深圳 · 罗湖大剧院",
       ft_sz_d: "内容创意交付与 AI 研发中台",
       ft_mail_t: "商务合作与咨询",
-      ft_mail_d: "点击直接发送邮件 · 1 个工作日内回复",
+      ft_mail_d: "点击发送邮件或 WhatsApp · 1 个工作日内回复",
+      ft_wa: "WhatsApp 即时咨询 →",
+      ft_privacy: "隐私政策",
       ft_copy: "© 2026 泓昇运营 AquaRise Ops · HONG KONG × SHENZHEN"
     },
     "en": {
@@ -76,7 +80,7 @@
       ft_brand: "AquaRise Ops · 泓昇運營",
       nav_contact: "Contact",
       ft_headline: 'BUILD LASTING<br>LOCAL GROWTH<span class="dot">.</span>',
-      ft_cta: "Start a Conversation →",
+      ft_cta: "Request Free District Audit →",
       ft_col_nav: "Navigation",
       ft_col_srv: "Capabilities",
       ft_col_off: "Offices",
@@ -89,7 +93,9 @@
       ft_sz_t: "Shenzhen · Luohu",
       ft_sz_d: "Native Content Ops & Internal AI Lab",
       ft_mail_t: "New Business & Inquiries",
-      ft_mail_d: "Click to email · Replies within 1 business day",
+      ft_mail_d: "Email or WhatsApp · Replies within 1 business day",
+      ft_wa: "Chat on WhatsApp →",
+      ft_privacy: "Privacy Policy",
       ft_copy: "© 2026 AQUARISE OPS · HONG KONG × SHENZHEN"
     }
   };
@@ -215,8 +221,9 @@
                 <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
                 <div class="ft-office">
                   <b>${t.ft_mail_t}</b>
-                  <a href="mailto:partners@aquariseops.ai" class="mono" style="color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:2px;display:inline-block;margin:2px 0 4px;">partners@aquariseops.ai</a>
-                  <div style="font-size:12px;">${t.ft_mail_d}</div>
+                  <a href="mailto:partners@aquariseops.ai" class="mono" style="color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:2px;display:inline-block;margin:2px 0 6px;">partners@aquariseops.ai</a>
+                  <div><a href="https://wa.me/85291649118?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%E5%90%8C%E5%95%86%E5%9C%88%E5%85%8D%E8%B2%BB%E7%AB%B6%E5%93%81%E8%A8%BA%E6%96%B7%E3%80%82" target="_blank" rel="noopener" style="color:#6EE7A0;font-weight:600;font-size:13px;">${t.ft_wa}</a></div>
+                  <div style="font-size:12px;margin-top:4px;">${t.ft_mail_d}</div>
                 </div>
               </div>
             </div>
@@ -225,7 +232,10 @@
                 <img src="assets/brand/hongsheng-mark-dark.svg" alt="泓昇">
                 <span>${t.ft_brand}</span>
               </a>
-              <span>${t.ft_copy}</span>
+              <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+                <a href="${withLang("privacy.html")}" style="color:#A2A8B5;border-bottom:1px solid rgba(255,255,255,0.22);padding-bottom:1px;">${t.ft_privacy}</a>
+                <span>${t.ft_copy}</span>
+              </div>
             </div>
           </div>
         </footer>

@@ -17,7 +17,7 @@
   {"@context":"https://schema.org","@type":"ContactPage","name":"開啟對話 Contact — 泓昇運營 AquaRise Ops","url":"https://aquariseops.ai/contact.html","mainEntity":{"@id":"https://aquariseops.ai/#organization"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261216">
+  <link rel="stylesheet" href="css/style.css?v=20261218">
 </head>
 <body data-page="contact">
   <div id="siteHeader"></div>
@@ -47,8 +47,11 @@
           <div class="contact-info-box">
             <span>DIRECT CHANNELS</span>
             <b class="mono"><a href="mailto:partners@aquariseops.ai" style="border-bottom:1px solid currentColor;">partners@aquariseops.ai</a></b>
-            <p data-i18n="dc_d" style="margin-top:8px;">商務合作直達郵箱 · 1 個工作日內回覆並安排香港 / 深圳團隊 WhatsApp 或微信專線對接。</p>
-            <a href="mailto:partners@aquariseops.ai?subject=%E3%80%90%E9%A0%85%E7%9B%AE%E5%95%86%E6%B4%BD%E3%80%91%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%20AquaRise%20Ops" class="btn-outline" style="margin-top:14px;width:100%;" data-i18n="btn_direct_mail">一鍵發送電郵至 partners@aquariseops.ai →</a>
+            <p data-i18n="dc_d" style="margin-top:8px;">商務合作直達通道 · 香港顧問支援 WhatsApp 即時對接，1 個工作日內提供同商圈免費診斷摘要。</p>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+              <a href="https://wa.me/85291649118?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%83%B3%E5%85%8D%E8%B2%BB%E9%A0%98%E5%8F%96%E8%B2%B4%E5%8F%B8%E7%9A%84%E9%A6%99%E6%B8%AF%E5%90%8C%E5%95%86%E5%9C%88%E7%AB%B6%E5%93%81%E8%A8%BA%E6%96%B7%E7%B0%A1%E5%A0%B1%E3%80%82" target="_blank" rel="noopener" class="btn-wa" style="width:100%;" id="directWaBtn" data-i18n="btn_direct_wa">WhatsApp 即時諮詢（領取免費商圈診斷）→</a>
+              <a href="mailto:partners@aquariseops.ai?subject=%E3%80%90%E9%A0%85%E7%9B%AE%E5%95%86%E6%B4%BD%E3%80%91%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%20AquaRise%20Ops" class="btn-outline" style="width:100%;" data-i18n="btn_direct_mail">一鍵直接發郵件到 partners@aquariseops.ai →</a>
+            </div>
           </div>
         </div>
 
@@ -100,11 +103,12 @@
           </form>
 
           <div class="brief-box" id="briefBox">
-            <strong style="font-size:13.5px;" data-i18n="br_t">項目商洽摘要已就緒（可一鍵直發電郵或複製至 WhatsApp / 微信）</strong>
+            <strong style="font-size:13.5px;" data-i18n="br_t">項目商洽摘要已就緒（推薦直接經 WhatsApp 一鍵發送，最快響應）</strong>
             <pre id="briefOut"></pre>
             <div style="display:flex;flex-direction:column;gap:10px;">
+              <a href="https://wa.me/85291649118" target="_blank" rel="noopener" class="btn-wa" style="width:100%;text-align:center;" id="sendWaBtn" data-i18n="btn_wa">WhatsApp 一鍵發送此摘要（即時對接）→</a>
               <a href="mailto:partners@aquariseops.ai" class="btn-red" style="width:100%;text-align:center;" id="sendMailBtn" data-i18n="btn_mail">一鍵直接發郵件到 partners@aquariseops.ai →</a>
-              <button type="button" class="btn-primary" style="width:100%;" id="copyBriefBtn" data-i18n="btn_copy">一鍵複製摘要（發送至 WhatsApp / 微信）</button>
+              <button type="button" class="btn-outline" style="width:100%;" id="copyBriefBtn" data-i18n="btn_copy">一鍵複製摘要</button>
             </div>
           </div>
         </div>
@@ -121,14 +125,16 @@
         lead: "無論你想了解同商圈競品的線上表現，抑或規劃下一季度的跨平台增長方案，填寫基本資料後我們將於 1 個工作日內與你對接。",
         hk_t: "香港 · 荔枝角", hk_d: "歡迎預約面對面項目溝通或香港門店現場實勘。",
         sz_t: "深圳 · 羅湖大劇院", sz_d: "內容交付中心與內部數據工作台團隊駐地，同步承接深圳商戶北上港客增長業務。",
-        dc_d: "商務合作直達郵箱 · 1 個工作日內回覆並安排香港 / 深圳團隊 WhatsApp 或微信專線對接。",
+        dc_d: "商務合作直達通道 · 香港顧問支援 WhatsApp 即時對接，1 個工作日內提供同商圈免費診斷摘要。",
+        btn_direct_wa: "WhatsApp 即時諮詢（領取免費商圈診斷）→",
         btn_direct_mail: "一鍵直接發郵件到 partners@aquariseops.ai →",
-        fm_k: "PROJECT INQUIRY",
+        fm_k: "FREE DISTRICT AUDIT & INQUIRY",
         l_city: "門店所在城市 *", l_scope: "主要合作方向 *", l_store: "品牌 / 門店名稱 *",
-        l_sector: "所屬行業與商圈 *", l_contact: "您的姓名與 WhatsApp / 微信號 *", l_note: "希望探討的目標或現狀（選填）",
-        btn_sub: "生成商洽摘要並準備發送 →", br_t: "項目商洽摘要已就緒（可一鍵直發電郵或複製至 WhatsApp / 微信）",
+        l_sector: "所屬行業與商圈 *", l_contact: "您的姓名與 WhatsApp / 聯絡電話 *", l_note: "希望探討的目標或現狀（選填）",
+        btn_sub: "生成診斷預約摘要並選擇發送方式 →", br_t: "項目商洽摘要已就緒（推薦直接經 WhatsApp 一鍵發送，最快響應）",
+        btn_wa: "WhatsApp 一鍵發送此摘要（即時對接）→",
         btn_mail: "一鍵直接發郵件到 partners@aquariseops.ai →",
-        btn_copy: "一鍵複製摘要（發送至 WhatsApp / 微信）", copied: "已複製到剪貼板 ✓",
+        btn_copy: "一鍵複製摘要", copied: "已複製到剪貼板 ✓",
         ph_store: "例如：尖沙咀 XX 燒肉 / 中環 XX 醫美",
         ph_sector: "例如：餐飲 · 尖沙咀 / 零售 · 銅鑼灣",
         ph_contact: "例如：陳先生 · +852 XXXX XXXX",
@@ -141,14 +147,16 @@
         lead: "无论你想了解同商圈竞品的线上表现，抑或规划下一季度的跨平台增长方案，填写基本资料后我们将在 1 个工作日内与你对接。",
         hk_t: "香港 · 荔枝角", hk_d: "欢迎预约面对面项目沟通或香港门店现场实勘。",
         sz_t: "深圳 · 罗湖大剧院", sz_d: "内容交付中心与内部数据工作台团队驻地，同步承接深圳商户北上港客增长业务。",
-        dc_d: "商务合作直达邮箱 · 1 个工作日内回复并安排香港 / 深圳团队 WhatsApp 或微信专线对接。",
+        dc_d: "商务合作直达通道 · 香港顾问支持 WhatsApp 即时对接，1 个工作日内提供同商圈免费诊断摘要。",
+        btn_direct_wa: "WhatsApp 即时咨询（领取免费商圈诊断）→",
         btn_direct_mail: "一键直接发邮件到 partners@aquariseops.ai →",
-        fm_k: "PROJECT INQUIRY",
+        fm_k: "FREE DISTRICT AUDIT & INQUIRY",
         l_city: "门店所在城市 *", l_scope: "主要合作方向 *", l_store: "品牌 / 门店名称 *",
-        l_sector: "所属行业与商圈 *", l_contact: "您的姓名与 WhatsApp / 微信号 *", l_note: "希望探讨的目标或现状（选填）",
-        btn_sub: "生成商洽摘要并准备发送 →", br_t: "项目商洽摘要已就绪（可一键直发电邮或复制至 WhatsApp / 微信）",
+        l_sector: "所属行业与商圈 *", l_contact: "您的姓名与 WhatsApp / 联系电话 *", l_note: "希望探讨的目标或现状（选填）",
+        btn_sub: "生成诊断预约摘要并选择发送方式 →", br_t: "项目商洽摘要已就绪（推荐直接经 WhatsApp 一键发送，最快响应）",
+        btn_wa: "WhatsApp 一键发送此摘要（即时对接）→",
         btn_mail: "一键直接发邮件到 partners@aquariseops.ai →",
-        btn_copy: "一键复制摘要（发送至 WhatsApp / 微信）", copied: "已复制到剪贴板 ✓",
+        btn_copy: "一键复制摘要", copied: "已复制到剪贴板 ✓",
         ph_store: "例如：尖沙咀 XX 烧肉 / 中环 XX 医美",
         ph_sector: "例如：餐饮 · 尖沙咀 / 零售 · 铜锣湾",
         ph_contact: "例如：陈先生 · +852 XXXX XXXX",
@@ -161,14 +169,16 @@
         lead: "Whether you want to benchmark district competitors or plan your next quarterly campaign, share a few details and our team will respond within 1 business day.",
         hk_t: "Hong Kong · Lai Chi Kok", hk_d: "Available for in-person meetings and on-site Hong Kong venue visits.",
         sz_t: "Shenzhen · Luohu Grand Theater", sz_d: "Content operations & internal AI workbench hub, also supporting Shenzhen northbound merchants.",
-        dc_d: "Direct partner desk · Replies within 1 business day with dedicated HK / SZ WhatsApp or WeChat follow-up.",
+        dc_d: "Direct partner desk · Connect instantly via Hong Kong WhatsApp or email; free district audit brief within 1 business day.",
+        btn_direct_wa: "Chat on WhatsApp (Free District Audit) →",
         btn_direct_mail: "Email partners@aquariseops.ai Directly →",
-        fm_k: "PROJECT INQUIRY",
+        fm_k: "FREE DISTRICT AUDIT & INQUIRY",
         l_city: "City *", l_scope: "Area of Focus *", l_store: "Brand / Venue Name *",
-        l_sector: "Sector & District *", l_contact: "Your Name & WhatsApp / WeChat *", l_note: "Goals or Current Context (Optional)",
-        btn_sub: "Generate Inquiry Brief →", br_t: "Inquiry Summary Ready (Send Directly via Email or Copy for WhatsApp / WeChat)",
+        l_sector: "Sector & District *", l_contact: "Your Name & WhatsApp / Phone *", l_note: "Goals or Current Context (Optional)",
+        btn_sub: "Generate Audit Request Brief →", br_t: "Inquiry Summary Ready (Fastest via One-Click WhatsApp)",
+        btn_wa: "Send Brief Directly via WhatsApp →",
         btn_mail: "Send Email Directly to partners@aquariseops.ai →",
-        btn_copy: "Copy Brief for WhatsApp / WeChat", copied: "Copied to Clipboard ✓",
+        btn_copy: "Copy Inquiry Brief", copied: "Copied to Clipboard ✓",
         ph_store: "e.g., Tsim Sha Tsui Yakiniku / Central Clinic",
         ph_sector: "e.g., F&B · Tsim Sha Tsui / Retail · Causeway Bay",
         ph_contact: "e.g., David Chan · +852 XXXX XXXX",
@@ -215,6 +225,7 @@
       const out = document.getElementById("briefOut");
       const cp = document.getElementById("copyBriefBtn");
       const mailBtn = document.getElementById("sendMailBtn");
+      const waBtn = document.getElementById("sendWaBtn");
 
       form.addEventListener("submit", e => {
         e.preventDefault();
@@ -226,10 +237,13 @@
           "品牌/門店：" + storeVal,
           "行業與商圈：" + document.getElementById("cSector").value.trim(),
           "聯絡方式：" + document.getElementById("cContact").value.trim(),
-          "補充說明：" + (document.getElementById("cNote").value.trim() || "預約項目溝通與同商圈對標簡報")
+          "補充說明：" + (document.getElementById("cNote").value.trim() || "預約免費同商圈競品對標診斷")
         ];
         const bodyText = lines.join("\n");
         out.textContent = bodyText;
+        if (waBtn) {
+          waBtn.setAttribute("href", "https://wa.me/85291649118?text=" + encodeURIComponent(bodyText));
+        }
         if (mailBtn) {
           const subject = "【項目商洽】" + storeVal + " — 泓昇運營 AquaRise Ops";
           mailBtn.setAttribute(
@@ -250,6 +264,6 @@
       });
     })();
   </script>
-  <script src="js/site.js?v=20261216b"></script>
+  <script src="js/site.js?v=20261218"></script>
 </body>
 </html>
