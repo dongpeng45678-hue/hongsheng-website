@@ -222,7 +222,7 @@
                 <div class="ft-office">
                   <b>${t.ft_mail_t}</b>
                   <a href="mailto:partners@aquariseops.ai" class="mono" style="color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,0.35);padding-bottom:2px;display:inline-block;margin:2px 0 6px;">partners@aquariseops.ai</a>
-                  <div><a href="https://wa.me/85291649118?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%E5%90%8C%E5%95%86%E5%9C%88%E5%85%8D%E8%B2%BB%E7%AB%B6%E5%93%81%E8%A8%BA%E6%96%B7%E3%80%82" target="_blank" rel="noopener" style="color:#6EE7A0;font-weight:600;font-size:13px;">${t.ft_wa}</a></div>
+                  <div><a href="https://wa.me/85253196902?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%83%B3%E9%A0%90%E7%B4%84%E6%B3%93%E6%98%87%E9%81%8B%E7%87%9F%E5%90%8C%E5%95%86%E5%9C%88%E5%85%8D%E8%B2%BB%E7%AB%B6%E5%93%81%E8%A8%BA%E6%96%B7%E3%80%82" target="_blank" rel="noopener" style="color:#6EE7A0;font-weight:600;font-size:13px;">${t.ft_wa}</a></div>
                   <div style="font-size:12px;margin-top:4px;">${t.ft_mail_d}</div>
                 </div>
               </div>
