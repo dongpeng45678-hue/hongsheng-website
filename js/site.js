@@ -38,7 +38,7 @@
       ft_mail_d: "點擊發送電郵或 WhatsApp · 1 個工作日內回覆",
       ft_wa: "WhatsApp 即時諮詢 →",
       ft_privacy: "私隱政策",
-      ft_copy: "© 2026 泓昇運營 AquaRise Ops · HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 香港兩萬五科技有限公司 · 泓昇運營 AquaRise Ops"
     },
     "zh-CN": {
       nav_home: "首页",
@@ -67,7 +67,7 @@
       ft_mail_d: "点击发送邮件或 WhatsApp · 1 个工作日内回复",
       ft_wa: "WhatsApp 即时咨询 →",
       ft_privacy: "隐私政策",
-      ft_copy: "© 2026 泓昇运营 AquaRise Ops · HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 香港两万五科技有限公司 · 泓昇运营 AquaRise Ops"
     },
     "en": {
       nav_home: "Home",
@@ -96,7 +96,7 @@
       ft_mail_d: "Email or WhatsApp · Replies within 1 business day",
       ft_wa: "Chat on WhatsApp →",
       ft_privacy: "Privacy Policy",
-      ft_copy: "© 2026 AQUARISE OPS · HONG KONG × SHENZHEN"
+      ft_copy: "© 2026 香港兩萬五科技有限公司 · AQUARISE OPS"
     }
   };
 
@@ -449,9 +449,45 @@
     draw();
   }
 
+  // Lightweight cookie-free click & conversion telemetry via Cloudflare Worker (/_event/<type>/<page>/<lang>/<target>)
+  function trackEvent(type, target) {
+    try {
+      const clean = s => String(s || "none").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 48);
+      const url = `/_event/${clean(type)}/${clean(PAGE)}/${clean(currentLang)}/${clean(target)}?t=${Date.now()}`;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url);
+      } else if (window.fetch) {
+        fetch(url, { method: "POST", keepalive: true }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  function initEventTelemetry() {
+    document.addEventListener("click", e => {
+      const target = e.target && e.target.closest ? e.target.closest("a, button") : null;
+      if (!target) return;
+      const href = target.getAttribute("href") || "";
+      const id = target.id || "";
+      if (href.indexOf("wa.me") !== -1) {
+        trackEvent("whatsapp", id || (target.closest("footer") ? "footer_wa" : "wa_link"));
+      } else if (href.indexOf("mailto:") === 0) {
+        trackEvent("mailto", id || (target.closest("footer") ? "footer_mail" : "mail_link"));
+      } else if (id === "copyBriefBtn") {
+        trackEvent("copy_brief", "contact_form");
+      }
+    }, true);
+
+    document.addEventListener("submit", e => {
+      if (e.target && e.target.id === "contactForm") {
+        trackEvent("form_submit", "contact_form");
+      }
+    }, true);
+  }
+
   // Boot
   currentLang = detectLang();
   renderChrome();
   applyPageI18n();
   initHomeCanvas();
+  initEventTelemetry();
 })();
