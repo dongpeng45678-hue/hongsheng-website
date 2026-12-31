@@ -20,7 +20,7 @@
       brand_primary: "泓昇運營",
       brand_secondary: "AquaRise Ops",
       ft_brand: "泓昇運營 · AquaRise Ops",
-      nav_contact: "開啟對話",
+      nav_contact: "聯絡我們",
       ft_headline: '把好門店，<br>交給懂增長的團隊<span class="dot">.</span>',
       ft_cta: "免費預約同商圈診斷 →",
       ft_col_nav: "網站導覽",
@@ -53,7 +53,7 @@
       brand_primary: "泓昇运营",
       brand_secondary: "AquaRise Ops",
       ft_brand: "泓昇运营 · AquaRise Ops",
-      nav_contact: "开启对话",
+      nav_contact: "联系我们",
       ft_headline: '把好门店，<br>交给懂增长的团队<span class="dot">.</span>',
       ft_cta: "免费预约同商圈诊断 →",
       ft_col_nav: "网站导览",
@@ -86,7 +86,7 @@
       brand_primary: "AquaRise Ops",
       brand_secondary: "泓昇運營",
       ft_brand: "AquaRise Ops · 泓昇運營",
-      nav_contact: "Contact",
+      nav_contact: "Contact Us",
       ft_headline: 'BUILD LASTING<br>LOCAL GROWTH<span class="dot">.</span>',
       ft_cta: "Request Free District Audit →",
       ft_col_nav: "Navigation",
@@ -156,8 +156,8 @@
 
             <nav class="nav-mid" aria-label="主導航">
               <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.nav_home}</a>
-              <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
               <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
+              <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
               <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
               <a href="${withLang("about.html")}" class="${PAGE === "about" ? "active" : ""}">${t.nav_about}</a>
             </nav>
@@ -175,8 +175,8 @@
         </header>
         <div class="mobile-nav" id="mobileNav">
           <a href="${withLang("index.html")}" class="${PAGE === "home" ? "active" : ""}">${t.nav_home}</a>
-          <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
           <a href="${withLang("sectors.html")}" class="${PAGE === "sectors" ? "active" : ""}">${t.nav_sectors}</a>
+          <a href="${withLang("services.html")}" class="${PAGE === "services" ? "active" : ""}">${t.nav_services}</a>
           <a href="${withLang("insights.html")}" class="${PAGE === "insights" ? "active" : ""}">${t.nav_insights}</a>
           <a href="${withLang("about.html")}" class="${PAGE === "about" ? "active" : ""}">${t.nav_about}</a>
           <a href="${withLang("contact.html")}" class="${PAGE === "contact" ? "active" : ""}">${t.nav_contact}</a>
@@ -211,8 +211,8 @@
                 <div class="ft-col-lbl">${t.ft_col_nav}</div>
                 <ul class="ft-links">
                   <li><a href="${withLang("index.html")}">${t.nav_home}</a></li>
-                  <li><a href="${withLang("services.html")}">${t.nav_services}</a></li>
                   <li><a href="${withLang("sectors.html")}">${t.nav_sectors}</a></li>
+                  <li><a href="${withLang("services.html")}">${t.nav_services}</a></li>
                   <li><a href="${withLang("insights.html")}">${t.nav_insights}</a></li>
                   <li><a href="${withLang("about.html")}">${t.nav_about}</a></li>
                   <li><a href="${withLang("contact.html")}">${t.nav_contact}</a></li>
