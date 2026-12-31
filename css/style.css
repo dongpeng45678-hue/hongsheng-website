@@ -641,6 +641,38 @@ img, svg { display: block; }
 }
 .page-hero.dark p { color: var(--white-muted); }
 
+/* ==================== SUB-PAGE: SERVICES ICEBERG COMPARISON ==================== */
+.iceberg-sec {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+.iceberg-table {
+  margin-top: 32px;
+  border-top: 2px solid var(--ink);
+}
+.iceberg-head, .iceberg-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 36px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.iceberg-head {
+  padding: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.iceberg-head .col-old { color: var(--ink-3); }
+.iceberg-head .col-new { color: var(--red); }
+.iceberg-row .col-old { font-size: 14px; color: var(--ink-3); line-height: 1.65; }
+.iceberg-row .col-new { font-size: 15px; color: var(--ink); line-height: 1.65; font-weight: 500; }
+.iceberg-row .col-new b { color: var(--ink); font-weight: 700; }
+
 /* ==================== SUB-PAGE: SERVICES ARCHITECTURE ==================== */
 .srv-block {
   padding: 72px 0;
@@ -1233,6 +1265,8 @@ img, svg { display: block; }
   .insights-grid { grid-template-columns: 1fr; }
   .srv-grid, .sector-case-grid, .article-layout, .quad-office, .contact-grid, .reality-grid { grid-template-columns: 1fr; }
   .reality-grid { gap: 32px; }
+  .iceberg-head { display: none; }
+  .iceberg-row { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
   .contact-grid .form-card { order: -1; }
   .srv-cards, .os-grid, .about-stats, .rhythm-3, .veteran-grid { grid-template-columns: 1fr; }
   .trust-metrics { gap: 20px; }
