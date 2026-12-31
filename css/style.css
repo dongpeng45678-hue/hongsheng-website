@@ -875,58 +875,62 @@ img, svg { display: block; }
 .veteran-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; line-height: 1.35; }
 .veteran-card p { font-size: 13.8px; color: var(--white-muted); line-height: 1.7; }
 
-/* Home Company Profile Band */
-.profile-band {
-  padding: 84px 0;
-  border-top: 1px solid var(--line);
-  background: var(--bg-soft);
-}
-.profile-lead-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  margin-bottom: 12px;
-}
+/* Home Compact Trust Strip (Scheme A: US Agency Rhythm + HK Entity Proof) */
 .profile-desc {
   font-size: 15.5px;
   color: var(--ink-2);
   max-width: 780px;
   line-height: 1.72;
 }
-.profile-grid-4 {
+.trust-strip {
+  padding: 64px 0;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--line);
+}
+.trust-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.trust-head .kicker { margin-bottom: 0; }
+.trust-metrics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 18px;
-  margin-top: 32px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
-.profile-hub {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 2px solid var(--ink);
-  padding: 22px 20px;
-  border-radius: 2px;
-}
-.profile-hub.primary {
-  background: var(--bg-ink);
-  border-color: var(--bg-ink);
-  border-top-color: var(--red-bright);
-  color: var(--white);
-}
-.profile-hub span {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  color: var(--red);
+.trust-item { min-width: 0; }
+.trust-num {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.6vw, 48px);
   font-weight: 700;
-  margin-bottom: 8px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 6px;
 }
-.profile-hub.primary span { color: var(--red-bright); }
-.profile-hub b { display: block; font-size: 17px; margin-bottom: 8px; line-height: 1.3; }
-.profile-hub p { font-size: 13px; color: var(--ink-2); line-height: 1.62; }
-.profile-hub.primary p { color: var(--white-muted); }
+.trust-num .accent { color: var(--red); }
+.trust-lbl {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.trust-foot {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+.trust-foot b {
+  color: var(--ink);
+  font-weight: 600;
+}
 
 /* ==================== SUB-PAGE: CONTACT & INQUIRY (VAYNERMEDIA STYLE) ==================== */
 .contact-grid {
@@ -1197,13 +1201,13 @@ img, svg { display: block; }
   .srv-grid, .sector-case-grid, .article-layout, .quad-office, .contact-grid { grid-template-columns: 1fr; }
   .contact-grid .form-card { order: -1; }
   .srv-cards, .os-grid, .about-stats, .rhythm-3, .veteran-grid { grid-template-columns: 1fr; }
-  .profile-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .trust-metrics { gap: 20px; }
   .article-list { position: static; }
   .ft-top { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 720px) {
-  .quad-office > *, .veteran-grid > *, .profile-grid-4 > *, .ft-top > * { min-width: 0; }
+  .quad-office > *, .veteran-grid > *, .trust-metrics > *, .ft-top > * { min-width: 0; }
   .nav-mid, .nav-contact { display: none; }
   .nav-inner { gap: 12px; }
   .menu-toggle { display: inline-flex; }
@@ -1236,8 +1240,8 @@ img, svg { display: block; }
   .field input, .field select, .field textarea { font-size: 16px; min-height: 46px; }
   .btn-primary, .btn-red { min-height: 48px; }
   .home-sec { padding: 64px 0; }
-  .profile-band { padding: 64px 0; }
-  .profile-grid-4, .ft-hubs { grid-template-columns: 1fr; }
+  .trust-strip { padding: 48px 0; }
+  .trust-metrics, .ft-hubs { grid-template-columns: 1fr; }
   .ft-top { grid-template-columns: 1fr; }
   .field-2 { grid-template-columns: 1fr; }
   .form-card { padding: 24px 20px; }
