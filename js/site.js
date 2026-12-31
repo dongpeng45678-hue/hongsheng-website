@@ -26,7 +26,6 @@
       ft_col_nav: "網站導覽",
       ft_col_srv: "核心能力",
       ft_col_off: "四城直營網絡",
-      ft_entity: "香港註冊主體：香港兩萬五科技有限公司",
       ft_s1: "小紅書增長運營",
       ft_s2: "抖音本地生活",
       ft_s3: "大眾點評精細運營",
@@ -60,7 +59,6 @@
       ft_col_nav: "网站导览",
       ft_col_srv: "核心能力",
       ft_col_off: "四城直营网络",
-      ft_entity: "香港注册主体：香港两万五科技有限公司",
       ft_s1: "小红书增长运营",
       ft_s2: "抖音本地生活",
       ft_s3: "大众点评精细运营",
@@ -94,7 +92,6 @@
       ft_col_nav: "Navigation",
       ft_col_srv: "Capabilities",
       ft_col_off: "Four-City Network",
-      ft_entity: "HK Operating Entity: 香港兩萬五科技有限公司",
       ft_s1: "Xiaohongshu Growth",
       ft_s2: "Douyin Local Life",
       ft_s3: "Dazhong Dianping",
@@ -232,7 +229,6 @@
               </div>
               <div>
                 <div class="ft-col-lbl">${t.ft_col_off}</div>
-                <div class="ft-entity">${t.ft_entity}</div>
                 <div class="ft-hubs">
                   <div class="ft-office"><b>${t.ft_hk_t}</b>${t.ft_hk_d}</div>
                   <div class="ft-office"><b>${t.ft_sz_t}</b>${t.ft_sz_d}</div>
