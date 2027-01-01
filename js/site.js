@@ -9,6 +9,7 @@
 
   const PAGE = document.body.getAttribute("data-page") || "home";
   let currentLang = "zh-HK";
+  const WA_AUDIT_URL = "https://wa.me/85253196902?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%83%B3%E5%85%8D%E8%B2%BB%E6%9F%A5%E4%B8%8B%E6%88%91%E9%96%93%E9%A6%99%E6%B8%AF%E9%A4%90%E5%BB%B3%EF%BC%8F%E9%85%92%E5%90%A7%20500%20%E7%B1%B3%E5%85%A7%E7%AB%B6%E5%93%81%E8%A8%BA%E6%96%B7%EF%BC%8C%E5%BA%97%E5%90%8D%E4%BF%82%EF%BC%9A";
 
   const COMMON = {
     "zh-HK": {
@@ -42,7 +43,9 @@
       ft_mail_d: "電郵或 WhatsApp · 1 個工作日內回覆",
       ft_wa: "WhatsApp 即時諮詢 →",
       ft_privacy: "私隱政策",
-      ft_copy: "© 2026 香港兩萬五科技有限公司 · 泓昇運營 AquaRise Ops"
+      ft_copy: "© 2026 香港兩萬五科技有限公司 · 泓昇運營 AquaRise Ops",
+      sticky_lbl: "只需店名 · 1 日免費領 3 頁報告",
+      sticky_cta: "WhatsApp 查競品 →"
     },
     "zh-CN": {
       nav_home: "首页",
@@ -75,7 +78,9 @@
       ft_mail_d: "邮件或 WhatsApp · 1 个工作日内回复",
       ft_wa: "WhatsApp 即时咨询 →",
       ft_privacy: "隐私政策",
-      ft_copy: "© 2026 香港两万五科技有限公司 · 泓昇运营 AquaRise Ops"
+      ft_copy: "© 2026 香港两万五科技有限公司 · 泓昇运营 AquaRise Ops",
+      sticky_lbl: "只需店名 · 1 日免费领 3 页报告",
+      sticky_cta: "WhatsApp 查竞品 →"
     },
     "en": {
       nav_home: "Home",
@@ -108,7 +113,9 @@
       ft_mail_d: "Email or WhatsApp · Replies in 1 business day",
       ft_wa: "Chat on WhatsApp →",
       ft_privacy: "Privacy Policy",
-      ft_copy: "© 2026 香港兩萬五科技有限公司 · AQUARISE OPS"
+      ft_copy: "© 2026 香港兩萬五科技有限公司 · AQUARISE OPS",
+      sticky_lbl: "Send venue name · Free 3-page audit",
+      sticky_cta: "WhatsApp Audit →"
     }
   };
 
@@ -255,6 +262,7 @@
             </div>
           </div>
         </footer>
+        ${PAGE !== "contact" ? `<div class="mobile-sticky-wa" id="mobileStickyWa"><span>${t.sticky_lbl}</span><a href="${WA_AUDIT_URL}" target="_blank" rel="noopener" id="stickyWaBtn">${t.sticky_cta}</a></div>` : ""}
       `;
     }
   }
@@ -500,10 +508,22 @@
     }, true);
   }
 
+  function initStickyWa() {
+    if (PAGE === "contact") return;
+    const sync = () => {
+      const bar = document.getElementById("mobileStickyWa");
+      if (!bar) return;
+      bar.classList.toggle("show", window.scrollY > 360);
+    };
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  }
+
   // Boot
   currentLang = detectLang();
   renderChrome();
   applyPageI18n();
   initHomeCanvas();
   initEventTelemetry();
+  initStickyWa();
 })();
